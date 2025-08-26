@@ -64,7 +64,7 @@ export function Header() {
               </Link>
             ))}
             <Button variant="teal" size="default" asChild>
-              <Link href="/contact">Get a Quote</Link>
+              <Link href="/quote">Get a Quote</Link>
             </Button>
           </nav>
 
@@ -102,7 +102,7 @@ export function Header() {
               ))}
               <div className="pt-4">
                 <Button variant="teal" size="default" className="w-full" asChild>
-                  <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Link href="/quote" onClick={() => setIsMobileMenuOpen(false)}>
                     Get a Quote
                   </Link>
                 </Button>

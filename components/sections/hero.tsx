@@ -68,7 +68,7 @@ export function Hero() {
               asChild 
               className="px-8 py-4 rounded-xl text-base"
             >
-              <Link href="/contact" className="flex items-center gap-3 whitespace-nowrap">
+              <Link href="/quote" className="flex items-center gap-3 whitespace-nowrap">
                 <Package className="h-6 w-6 flex-shrink-0" />
                 <span>Get a Quote</span>
                 <ArrowRight className="h-6 w-6 flex-shrink-0 group-hover:translate-x-1 transition-transform duration-200" />

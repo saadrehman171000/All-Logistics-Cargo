@@ -130,7 +130,7 @@ export function WhyChooseALC() {
                   asChild 
                   className="group bg-gradient-to-r from-teal-600 to-cyan-500 hover:from-teal-700 hover:to-cyan-600 text-white font-semibold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border-0"
                 >
-                  <Link href="/contact" className="flex items-center gap-3 whitespace-nowrap">
+                  <Link href="/quote" className="flex items-center gap-3 whitespace-nowrap">
                     <span>Start Your Journey</span>
                     <ArrowRight className="h-5 w-5 group-hover:translate-x-2 transition-transform duration-300" />
                   </Link>
