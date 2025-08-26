@@ -37,22 +37,22 @@ export function CTA() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
           >
-            <Button variant="teal" size="xl" asChild className="group">
-              <Link href="/contact">
+            <Button variant="teal" size="xl" asChild className="group shadow-2xl hover:shadow-brand-teal/50">
+              <Link href="/contact" className="flex items-center justify-center px-8 py-6 text-lg font-semibold">
                 Get Your Free Quote
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-3 h-6 w-6 group-hover:translate-x-2 transition-transform duration-300" />
               </Link>
             </Button>
             <Button
               variant="outline"
               size="xl"
               asChild
-              className="bg-white/10 border-white/30 text-white hover:bg-white hover:text-brand-navy"
+              className="bg-white/15 border-2 border-white/40 text-white hover:bg-white hover:text-brand-navy hover:border-white shadow-xl hover:shadow-white/30"
             >
-              <Link href="tel:+15551234567">
-                <Phone className="mr-2 h-5 w-5" />
+              <Link href="tel:+15551234567" className="flex items-center justify-center px-8 py-6 text-lg font-semibold">
+                <Phone className="mr-3 h-6 w-6" />
                 Call Us Now
               </Link>
             </Button>

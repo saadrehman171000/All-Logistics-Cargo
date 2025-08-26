@@ -39,15 +39,15 @@ export function Header() {
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 md:h-24">
+        <div className="flex items-center justify-between h-28 md:h-32">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
             <Image
               src="/logo.png"
               alt="ALC – All Logistics Cargo"
-              width={180}
-              height={60}
-              className="h-12 md:h-16 w-auto"
+              width={300}
+              height={100}
+              className="h-20 md:h-24 w-auto"
               priority
             />
           </Link>

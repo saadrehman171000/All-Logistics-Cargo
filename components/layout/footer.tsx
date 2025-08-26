@@ -41,14 +41,40 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-block mb-6">
-              <Image
-                src="/logo.png"
-                alt="ALC – All Logistics Cargo"
-                width={200}
-                height={67}
-                className="h-16 w-auto brightness-0 invert"
-              />
+            <Link href="/" className="inline-block mb-8 group">
+              <div className="relative">
+                {/* Animated multi-layer teal glow effects */}
+                <div className="absolute inset-0 bg-brand-teal/20 rounded-full blur-3xl scale-125 group-hover:bg-brand-teal/35 transition-all duration-700 animate-pulse-slow" />
+                <div className="absolute inset-0 bg-brand-teal/15 rounded-full blur-2xl scale-115 group-hover:bg-brand-teal/25 transition-all duration-600 animate-bounce-slow" />
+                <div className="absolute inset-0 bg-brand-teal/10 rounded-full blur-xl scale-110 group-hover:bg-brand-teal/20 transition-all duration-500 animate-float" />
+                
+                {/* Animated accent glow */}
+                <div className="absolute inset-0 bg-brand-aqua/10 rounded-full blur-2xl scale-120 group-hover:bg-brand-aqua/20 transition-all duration-800 animate-spin-slow" />
+                
+                {/* Animated particle effects */}
+                <div className="absolute -top-2 -left-2 w-2 h-2 bg-brand-teal/40 rounded-full blur-sm group-hover:bg-brand-teal/60 transition-all duration-500 animate-float-delayed" />
+                <div className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-brand-aqua/50 rounded-full blur-sm group-hover:bg-brand-aqua/70 transition-all duration-500 animate-bounce-delayed" />
+                <div className="absolute -bottom-1 -left-1 w-1 h-1 bg-brand-teal/30 rounded-full blur-sm group-hover:bg-brand-teal/50 transition-all duration-500 animate-pulse-delayed" />
+                
+                {/* Additional animated elements */}
+                <div className="absolute top-0 left-1/2 w-1 h-1 bg-brand-teal/60 rounded-full animate-ping" />
+                <div className="absolute bottom-0 right-1/2 w-1.5 h-1.5 bg-brand-aqua/50 rounded-full animate-ping-delayed" />
+                
+                {/* Animated logo container */}
+                <div className="relative transform group-hover:scale-105 group-hover:rotate-1 transition-all duration-300 animate-logo-float">
+                  <Image
+                    src="/logo.png"
+                    alt="ALC – All Logistics Cargo"
+                    width={400}
+                    height={133}
+                    className="h-32 w-auto footer-logo-shadow footer-logo-glow filter-contrast-125 transition-all duration-300 group-hover:animate-pulse"
+                    priority
+                  />
+                  
+                  {/* Hover effect overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/20 to-brand-aqua/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
+                </div>
+              </div>
             </Link>
             <p className="text-white/80 mb-6 leading-relaxed max-w-md">
               Streamlining logistics for seamless operations with over 25 years of experience in global freight
