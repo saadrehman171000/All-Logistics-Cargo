@@ -1,0 +1,23 @@
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+import { Hero } from "@/components/sections/hero"
+import { Services } from "@/components/sections/services"
+import { Trust } from "@/components/sections/trust"
+import { Testimonials } from "@/components/sections/testimonials"
+import { CTA } from "@/components/sections/cta"
+
+export default function HomePage() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Services />
+        <Trust />
+        <Testimonials />
+        <CTA />
+      </main>
+      <Footer />
+    </>
+  )
+}

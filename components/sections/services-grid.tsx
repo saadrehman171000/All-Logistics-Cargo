@@ -1,0 +1,213 @@
+"use client"
+
+import { motion } from "framer-motion"
+import Link from "next/link"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import {
+  Plane,
+  Ship,
+  Warehouse,
+  FileCheck,
+  Clock,
+  Shield,
+  Globe,
+  Truck,
+  Package,
+  BarChart3,
+  CheckCircle,
+  ArrowRight,
+} from "lucide-react"
+
+const services = [
+  {
+    id: "air-freight",
+    icon: Plane,
+    title: "Air Freight Services",
+    description: "Fast, reliable air cargo solutions for time-sensitive shipments worldwide.",
+    features: [
+      "Express delivery options",
+      "Real-time tracking",
+      "Temperature-controlled cargo",
+      "Dangerous goods handling",
+      "Charter flight services",
+      "Door-to-door delivery",
+    ],
+    benefits: [
+      { icon: Clock, text: "Fastest transit times" },
+      { icon: Shield, text: "Secure handling" },
+      { icon: Globe, text: "Global network" },
+    ],
+    image: "/cargo-plane-loading.png",
+  },
+  {
+    id: "ocean-freight",
+    icon: Ship,
+    title: "Ocean Freight Services",
+    description: "Cost-effective sea freight solutions for large volume shipments and bulk cargo.",
+    features: [
+      "Full Container Load (FCL)",
+      "Less than Container Load (LCL)",
+      "Break bulk cargo",
+      "Roll-on/Roll-off (RoRo)",
+      "Project cargo handling",
+      "Port-to-port services",
+    ],
+    benefits: [
+      { icon: BarChart3, text: "Cost-effective rates" },
+      { icon: Package, text: "Large capacity" },
+      { icon: Shield, text: "Secure containers" },
+    ],
+    image: "/container-ship-ocean.png",
+  },
+  {
+    id: "warehousing",
+    icon: Warehouse,
+    title: "Warehousing & Distribution",
+    description: "Secure storage and distribution services with advanced inventory management.",
+    features: [
+      "Climate-controlled storage",
+      "Inventory management systems",
+      "Pick and pack services",
+      "Cross-docking facilities",
+      "Value-added services",
+      "Distribution networks",
+    ],
+    benefits: [
+      { icon: Shield, text: "Secure facilities" },
+      { icon: BarChart3, text: "Inventory optimization" },
+      { icon: Truck, text: "Fast distribution" },
+    ],
+    image: "/modern-warehouse-interior.png",
+  },
+  {
+    id: "customs",
+    icon: FileCheck,
+    title: "Customs Clearance",
+    description: "Expert customs brokerage services ensuring smooth international trade compliance.",
+    features: [
+      "Import/Export documentation",
+      "Duty and tax calculation",
+      "Compliance consulting",
+      "Trade agreement utilization",
+      "Automated clearance systems",
+      "Regulatory updates",
+    ],
+    benefits: [
+      { icon: CheckCircle, text: "Compliance guaranteed" },
+      { icon: Clock, text: "Fast processing" },
+      { icon: Shield, text: "Risk mitigation" },
+    ],
+    image: "/customs-documentation.png",
+  },
+]
+
+export function ServicesGrid() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Our Services</h2>
+          <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
+            Comprehensive logistics solutions tailored to meet your specific business requirements.
+          </p>
+        </motion.div>
+
+        <div className="space-y-20">
+          {services.map((service, index) => {
+            const Icon = service.icon
+            const isEven = index % 2 === 0
+
+            return (
+              <motion.div
+                key={service.id}
+                id={service.id}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
+                  !isEven ? "lg:grid-flow-col-dense" : ""
+                }`}
+              >
+                {/* Content */}
+                <div className={!isEven ? "lg:col-start-2" : ""}>
+                  <Card className="h-full border-2 border-brand-navy/10 hover:border-brand-teal/30 transition-all duration-300">
+                    <CardHeader>
+                      <div className="flex items-center space-x-4 mb-4">
+                        <div className="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-aqua rounded-2xl flex items-center justify-center">
+                          <Icon className="h-8 w-8 text-white" />
+                        </div>
+                        <CardTitle className="text-2xl">{service.title}</CardTitle>
+                      </div>
+                      <p className="text-brand-navy/70 text-lg leading-relaxed">{service.description}</p>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                      {/* Features */}
+                      <div>
+                        <h4 className="font-heading font-semibold text-brand-navy mb-3">Key Features:</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {service.features.map((feature, idx) => (
+                            <div key={idx} className="flex items-center space-x-2">
+                              <CheckCircle className="h-4 w-4 text-brand-teal flex-shrink-0" />
+                              <span className="text-brand-navy/80 text-sm">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Benefits */}
+                      <div>
+                        <h4 className="font-heading font-semibold text-brand-navy mb-3">Benefits:</h4>
+                        <div className="space-y-2">
+                          {service.benefits.map((benefit, idx) => {
+                            const BenefitIcon = benefit.icon
+                            return (
+                              <div key={idx} className="flex items-center space-x-3">
+                                <BenefitIcon className="h-5 w-5 text-brand-teal" />
+                                <span className="text-brand-navy/80">{benefit.text}</span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+
+                      <Button variant="teal" className="group">
+                        <Link href="/contact" className="flex items-center">
+                          Get Quote for {service.title}
+                          <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Image */}
+                <div className={!isEven ? "lg:col-start-1 lg:row-start-1" : ""}>
+                  <motion.div
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.3 }}
+                    className="relative rounded-2xl overflow-hidden shadow-xl"
+                  >
+                    <img
+                      src={service.image || "/placeholder.svg?height=400&width=600"}
+                      alt={service.title}
+                      className="w-full h-80 object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/20 to-transparent" />
+                  </motion.div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
