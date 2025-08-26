@@ -63,10 +63,10 @@ export function Hero() {
           >
             {/* Primary Button - Get a Quote */}
             <Button 
-              variant="default" 
+              variant="teal" 
               size="xl" 
               asChild 
-              className="group bg-gradient-to-r from-brand-navy to-brand-teal hover:from-brand-deep hover:to-brand-teal text-white font-semibold px-10 py-5 rounded-2xl text-lg shadow-2xl hover:shadow-brand-teal/25 hover:-translate-y-1 transition-all duration-300 border-0"
+              className="px-10 py-5 rounded-2xl text-lg"
             >
               <Link href="/contact" className="flex items-center gap-3 whitespace-nowrap">
                 <Package className="h-6 w-6 flex-shrink-0" />
