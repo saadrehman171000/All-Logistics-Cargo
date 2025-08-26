@@ -7,7 +7,7 @@ import { ArrowRight, Package, Truck, ChevronDown } from "lucide-react"
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <div
@@ -37,7 +37,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="font-heading text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white mb-8 leading-tight"
+            className="font-heading text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight"
           >
             Streamlining Logistics for{" "}
             <span className="text-brand-teal font-extrabold">Seamless Operations</span>
@@ -48,7 +48,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="text-xl md:text-2xl lg:text-3xl text-white/90 mb-12 leading-relaxed max-w-4xl mx-auto font-light"
+            className="text-lg md:text-xl lg:text-2xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto font-light"
           >
             Professional logistics and cargo services with over 25 years of experience. 
             From air freight to customs clearance, we deliver excellence across the globe.
@@ -59,14 +59,14 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16"
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
           >
             {/* Primary Button - Get a Quote */}
             <Button 
               variant="teal" 
               size="xl" 
               asChild 
-              className="px-10 py-5 rounded-2xl text-lg"
+              className="px-8 py-4 rounded-xl text-base"
             >
               <Link href="/contact" className="flex items-center gap-3 whitespace-nowrap">
                 <Package className="h-6 w-6 flex-shrink-0" />
@@ -80,7 +80,7 @@ export function Hero() {
               variant="outline"
               size="xl"
               asChild
-              className="bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50 px-10 py-5 rounded-2xl text-lg font-semibold shadow-xl hover:-translate-y-1 transition-all duration-300"
+              className="bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50 px-8 py-4 rounded-xl text-base font-semibold shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
               <Link href="/track" className="flex items-center gap-3 whitespace-nowrap">
                 <Truck className="h-6 w-6 flex-shrink-0" />
@@ -94,7 +94,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-8 text-white/80"
+            className="flex flex-col sm:flex-row items-center justify-center gap-6 text-white/80"
           >
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-brand-teal rounded-full"></div>
@@ -117,7 +117,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}
