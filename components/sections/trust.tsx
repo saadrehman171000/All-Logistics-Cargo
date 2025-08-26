@@ -35,9 +35,9 @@ export function Trust() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Why Choose ALC?</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Trust & Credibility</h2>
           <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
-            Built on decades of experience, global reach, and unwavering commitment to excellence.
+            Our track record speaks for itself. Here's why industry leaders trust ALC with their logistics needs.
           </p>
         </motion.div>
 
