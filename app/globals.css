@@ -196,6 +196,22 @@ html {
           drop-shadow(0 0 15px rgba(41, 215, 207, 0.3));
 }
 
+/* Noise pattern for hero background texture */
+.bg-noise-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Radial vignette effect for crisp text readability */
+.bg-radial-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(10, 37, 64, 0.3) 70%,
+    rgba(10, 37, 64, 0.6) 100%
+  );
+}
+
 .footer-logo-shadow:hover {
   filter: drop-shadow(0 0 35px rgba(29, 181, 176, 0.6)) 
           drop-shadow(0 0 20px rgba(41, 215, 207, 0.4))
