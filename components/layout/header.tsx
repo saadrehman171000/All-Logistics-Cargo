@@ -66,16 +66,6 @@ export function Header() {
             <Button variant="teal" size="default" asChild>
               <Link href="/quote">Get a Quote</Link>
             </Button>
-            {/* Reset Welcome Page Button (for testing) */}
-            <button
-              onClick={() => {
-                localStorage.removeItem("alc-welcome-seen")
-                window.location.reload()
-              }}
-              className="text-brand-navy/60 hover:text-brand-teal transition-colors duration-200 text-sm underline"
-            >
-              Reset Welcome
-            </button>
           </nav>
 
           {/* Mobile menu button */}

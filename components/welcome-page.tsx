@@ -125,14 +125,20 @@ export function WelcomePage({ onEnter }: WelcomePageProps) {
               transition={{ duration: 1, delay: 0.3 }}
               className="mb-8"
             >
-              <Image
-                src="/logo.png"
-                alt="ALC - All Logistics Cargo"
-                width={400}
-                height={150}
-                className="h-24 md:h-32 w-auto filter-contrast-125"
-                priority
-              />
+              <div className="relative">
+                {/* Subtle semi-transparent background for better contrast */}
+                <div className="absolute inset-0 bg-black/30 rounded-2xl blur-sm -m-4" />
+                <div className="relative bg-black/20 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                  <Image
+                    src="/logo.png"
+                    alt="ALC - All Logistics Cargo"
+                    width={400}
+                    height={150}
+                    className="h-24 md:h-32 w-auto drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] filter-brightness-110"
+                    priority
+                  />
+                </div>
+              </div>
             </motion.div>
 
             {/* Welcome Message */}
