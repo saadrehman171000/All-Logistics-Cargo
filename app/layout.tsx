@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter, Manrope } from "next/font/google"
 import "./globals.css"
+import { WelcomePageProvider } from "@/components/welcome-page-provider"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -76,7 +77,11 @@ export default function RootLayout({
         <link rel="icon" href="/logo.png" />
         <link rel="apple-touch-icon" href="/logo.png" />
       </head>
-      <body className="font-sans bg-brand-offwhite text-brand-navy min-h-screen">{children}</body>
+      <body className="font-sans bg-brand-offwhite text-brand-navy min-h-screen">
+        <WelcomePageProvider>
+          {children}
+        </WelcomePageProvider>
+      </body>
     </html>
   )
 }
