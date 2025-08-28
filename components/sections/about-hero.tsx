@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Award, Users, Globe, TrendingUp } from "lucide-react"
 
 const stats = [

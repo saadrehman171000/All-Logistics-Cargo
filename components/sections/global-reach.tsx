@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { 
   Globe, 
   Plane, 
@@ -13,6 +13,7 @@ import {
   Star
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { WorldMap } from "@/components/ui/world-map"
 import Link from "next/link"
 
 const globalStats = [
@@ -63,9 +64,32 @@ const innovationFeatures = [
   }
 ]
 
+const globalConnections = [
+  {
+    start: { lat: 40.7128, lng: -74.0060, label: "New York" },
+    end: { lat: 51.5074, lng: -0.1278, label: "London" }
+  },
+  {
+    start: { lat: 40.7128, lng: -74.0060, label: "New York" },
+    end: { lat: 35.6762, lng: 139.6503, label: "Tokyo" }
+  },
+  {
+    start: { lat: 40.7128, lng: -74.0060, label: "New York" },
+    end: { lat: -33.8688, lng: 151.2093, label: "Sydney" }
+  },
+  {
+    start: { lat: 40.7128, lng: -74.0060, label: "New York" },
+    end: { lat: 22.3193, lng: 114.1694, label: "Hong Kong" }
+  },
+  {
+    start: { lat: 40.7128, lng: -74.0060, label: "New York" },
+    end: { lat: 19.0760, lng: 72.8777, label: "Mumbai" }
+  }
+]
+
 export function GlobalReach() {
   return (
-    <section className="py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
+    <section className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0">
         {/* Floating geometric shapes */}
@@ -119,14 +143,14 @@ export function GlobalReach() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-24"
+          className="text-center mb-12"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 rounded-full text-sm font-medium mb-8 border border-teal-500/30 backdrop-blur-sm"
+            className="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 text-teal-400 rounded-full text-sm font-medium mb-6 border border-teal-500/30 backdrop-blur-sm"
           >
             <Globe className="h-5 w-5" />
             Global Reach & Innovation
@@ -137,7 +161,7 @@ export function GlobalReach() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight"
           >
             Connecting the World
             <br />
@@ -151,18 +175,57 @@ export function GlobalReach() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
-            className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed"
+            className="text-lg text-slate-300 max-w-4xl mx-auto leading-relaxed"
           >
             From the bustling ports of Asia to the modern logistics hubs of Europe and the Americas, 
             ALC's innovative technology and global network ensure seamless operations across every continent.
           </motion.p>
         </motion.div>
 
+        {/* Interactive World Map */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          viewport={{ once: true }}
+          className="mb-32"
+        >
+          <div className="text-center mb-16">
+            <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Our Global Network
+            </h3>
+            <p className="text-xl text-slate-300 max-w-2xl mx-auto">
+              Interactive visualization of ALC's worldwide connections and strategic partnerships
+            </p>
+          </div>
+          
+          <div className="relative">
+            {/* Background glow */}
+            <div className="absolute inset-0 bg-gradient-to-r from-teal-500/20 to-cyan-500/20 rounded-3xl blur-2xl" />
+            
+            {/* World Map */}
+            <div className="relative bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+              <WorldMap 
+                dots={globalConnections}
+                lineColor="#1db5b0"
+              />
+              
+              {/* Map overlay info */}
+              <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm rounded-lg p-3 text-white text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 bg-teal-400 rounded-full animate-pulse"></div>
+                  <span>Live Connections</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Global Stats Grid */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
           viewport={{ once: true }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-32"
         >
@@ -173,7 +236,7 @@ export function GlobalReach() {
                 key={stat.label}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
+                transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
                 viewport={{ once: true }}
                 className="group text-center"
               >
@@ -209,7 +272,7 @@ export function GlobalReach() {
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
           viewport={{ once: true }}
           className="mb-20"
         >
@@ -230,7 +293,7 @@ export function GlobalReach() {
                   key={feature.title}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
+                  transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
                   viewport={{ once: true }}
                   className="group"
                 >

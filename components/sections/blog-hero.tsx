@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { BookOpen, TrendingUp, Globe } from "lucide-react"
 
 export function BlogHero() {

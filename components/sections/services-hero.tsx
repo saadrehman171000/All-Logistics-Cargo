@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion } from "motion/react"
 import { Plane, Ship, Warehouse, FileCheck } from "lucide-react"
 
 export function ServicesHero() {

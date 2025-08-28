@@ -1,132 +1,144 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Package, Truck, ChevronDown } from "lucide-react"
+import { ArrowRight, Package, Truck, ChevronDown, Globe, TrendingUp, Users, Award } from "lucide-react"
+import { ImagesSlider } from "@/components/ui/images-slider"
+
+const heroImages = [
+  "/images/image1.png",
+  "/images/image2.png",
+  "/images/image3.png",
+  "/images/image4.jpeg"
+]
+
+const floatingStats = [
+  { icon: Globe, number: "150+", label: "Countries", color: "from-blue-500 to-cyan-500" },
+  { icon: TrendingUp, number: "25+", label: "Years", color: "from-emerald-500 to-teal-500" },
+  { icon: Users, number: "1000+", label: "Clients", color: "from-purple-500 to-pink-500" },
+  { icon: Award, number: "99.8%", label: "Success", color: "from-orange-500 to-red-500" }
+]
 
 export function Hero() {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
+    <section className="relative min-h-[90vh] sm:min-h-[80vh] flex items-center justify-center overflow-hidden py-8 sm:py-0">
+      {/* Dynamic Background with Images Slider */}
       <div className="absolute inset-0 z-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('/cargo-ship-at-port-with-containers-and-cranes-indu.png')`,
-          }}
-        />
+        <ImagesSlider 
+          images={heroImages}
+          className="h-full w-full"
+          overlay={false}
+        >
+          <div className="h-full w-full" />
+        </ImagesSlider>
         
-        {/* Clean dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A2540]/90 via-[#0A2540]/70 to-[#0A2540]/50" />
+        {/* Enhanced overlay with multiple gradients */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A2540]/70 via-[#0A2540]/50 to-[#0A2540]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A2540]/20 via-transparent to-[#0A2540]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/10 via-transparent to-transparent" />
         
-        {/* Subtle top-to-bottom gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/30 via-transparent to-transparent" />
+        {/* Animated geometric shapes */}
+        <div className="absolute top-20 right-20 w-32 h-32 border border-brand-teal/30 rounded-full opacity-50 animate-spin" style={{ animationDuration: '20s' }} />
+        <div className="absolute bottom-20 left-20 w-24 h-24 border border-brand-aqua/30 rounded-full opacity-50 animate-spin" style={{ animationDuration: '25s', animationDirection: 'reverse' }} />
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="max-w-5xl mx-auto"
-        >
-          {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="font-heading text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight"
-          >
-            Streamlining Logistics for{" "}
-            <span className="text-brand-teal font-extrabold">Seamless Operations</span>
-          </motion.h1>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-8 sm:py-0">
+        <div className="max-w-5xl mx-auto">
+          {/* Reduced Main Headline */}
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 sm:mb-4 leading-tight">
+            We Don't Just Ship Cargo.
+            <br />
+            <span className="bg-gradient-to-r from-brand-teal via-brand-aqua to-brand-teal bg-clip-text text-transparent">
+              We Build Pathways
+            </span>
+            <br />
+            <span className="text-white">to New Markets.</span>
+          </h1>
 
-          {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="text-lg md:text-xl lg:text-2xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto font-light"
-          >
-            Professional logistics and cargo services with over 25 years of experience. 
-            From air freight to customs clearance, we deliver excellence across the globe.
-          </motion.p>
+          {/* Reduced Subheadline */}
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white/90 mb-4 sm:mb-6 leading-relaxed max-w-3xl mx-auto font-light px-2">
+            At All Logistics Cargo (ALC), freight is just the beginning. We're a complete logistics and export trading partner, helping businesses expand globally, break barriers, and grow without limits.
+          </p>
 
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
-          >
-            {/* Primary Button - Get a Quote */}
+          {/* Reduced CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-6 sm:mb-10">
+            {/* Primary Button - Request a Quote */}
             <Button 
               variant="teal" 
-              size="xl" 
+              size="lg" 
               asChild 
-              className="px-8 py-4 rounded-xl text-base"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base font-semibold shadow-xl hover:shadow-brand-teal/50 transform hover:scale-105 transition-all duration-300"
             >
-              <Link href="/quote" className="flex items-center gap-3 whitespace-nowrap">
-                <Package className="h-6 w-6 flex-shrink-0" />
-                <span>Get a Quote</span>
-                <ArrowRight className="h-6 w-6 flex-shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
+              <Link href="/quote" className="flex items-center gap-2 whitespace-nowrap">
+                <Package className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                <span>Request a Quote</span>
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
               </Link>
             </Button>
 
-            {/* Secondary Button - Track Shipment */}
+            {/* Secondary Button - Login to Portal */}
             <Button
               variant="outline"
-              size="xl"
+              size="lg"
               asChild
-              className="bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white/50 px-8 py-4 rounded-xl text-base font-semibold shadow-xl hover:-translate-y-1 transition-all duration-300"
+              className="w-full sm:w-auto bg-white/15 border-2 border-white/40 text-white hover:bg-white hover:text-brand-navy hover:border-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl text-sm sm:text-base font-semibold shadow-lg hover:shadow-white/30 transform hover:scale-105 transition-all duration-300 backdrop-blur-sm"
             >
-              <Link href="/track" className="flex items-center gap-3 whitespace-nowrap">
-                <Truck className="h-6 w-6 flex-shrink-0" />
-                <span>Track Shipment</span>
+              <Link href="/portal" className="flex items-center gap-2 whitespace-nowrap">
+                <Truck className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                <span>Login to Portal</span>
               </Link>
             </Button>
-          </motion.div>
+          </div>
 
-          {/* Trust Indicators */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6 text-white/80"
-          >
+          {/* Reduced Floating Stats Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-6 sm:mb-8 max-w-3xl mx-auto px-2 sm:px-4">
+            {floatingStats.map((stat, index) => {
+              const Icon = stat.icon
+              return (
+                <div
+                  key={stat.label}
+                  className="group"
+                >
+                  <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-3 border border-white/20 hover:border-brand-teal/50 transition-all duration-300 hover:scale-105">
+                    <div className={`w-8 h-8 sm:w-10 sm:h-10 mx-auto mb-1 sm:mb-2 bg-gradient-to-br ${stat.color} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
+                    </div>
+                    <div className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1">{stat.number}</div>
+                    <div className="text-xs text-white/80 font-medium">{stat.label}</div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Reduced Trust Indicators */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-white/80 px-2 sm:px-4">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-brand-teal rounded-full"></div>
-              <span className="font-medium">25+ Years Experience</span>
+              <div className="w-2 h-2 bg-brand-teal rounded-full animate-pulse"></div>
+              <span className="text-xs sm:text-sm font-medium">Export Trading Advantage</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-brand-teal rounded-full"></div>
-              <span className="font-medium">Global Network</span>
+              <div className="w-2 h-2 bg-brand-aqua rounded-full animate-pulse"></div>
+              <span className="text-xs sm:text-sm font-medium">Global Market Access</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-brand-teal rounded-full"></div>
-              <span className="font-medium">On-Time Delivery</span>
+              <div className="w-2 h-2 bg-brand-teal rounded-full animate-pulse"></div>
+              <span className="text-xs sm:text-sm font-medium">End-to-End Solutions</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="text-brand-teal cursor-pointer"
-        >
-          <ChevronDown className="h-8 w-8 drop-shadow-lg" />
-        </motion.div>
-      </motion.div>
+      {/* Reduced Scroll Indicator */}
+      <div className="absolute bottom-4 sm:bottom-6 left-1/2 transform -translate-x-1/2">
+        <div className="text-brand-teal cursor-pointer">
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-xs text-white/60 font-medium">Scroll to explore</span>
+            <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 drop-shadow-lg animate-bounce" />
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
