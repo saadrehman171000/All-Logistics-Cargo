@@ -12,23 +12,7 @@ interface WelcomePageProps {
 
 export function WelcomePage({ onEnter }: WelcomePageProps) {
   const [isVisible, setIsVisible] = useState(true)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [isHovering, setIsHovering] = useState(false)
-
-  const backgroundImages = [
-    "/images/image1.png",
-    "/images/image2.png", 
-    "/images/image3.png",
-    "/images/image4.jpeg"
-  ]
-
-  // Auto-rotate background images
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length)
-    }, 4000)
-    return () => clearInterval(interval)
-  }, [backgroundImages.length])
 
   const handleEnter = () => {
     setIsVisible(false)
@@ -47,72 +31,33 @@ export function WelcomePage({ onEnter }: WelcomePageProps) {
           transition={{ duration: 0.8 }}
           className="fixed inset-0 z-50 bg-brand-charcoal overflow-hidden"
         >
-          {/* Animated Background Images */}
+          {/* Simplified Background - Single High-Quality Image */}
           <div className="absolute inset-0">
-            {backgroundImages.map((image, index) => (
-              <motion.div
-                key={image}
-                initial={{ opacity: 0, scale: 1.1 }}
-                animate={{ 
-                  opacity: index === currentImageIndex ? 1 : 0,
-                  scale: index === currentImageIndex ? 1 : 1.1
-                }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={image}
-                  alt="Logistics background"
-                  fill
-                  className="object-cover"
-                  priority
-                />
-                {/* Overlay for better text readability */}
-                <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/80 via-brand-navy/60 to-brand-teal/40" />
-              </motion.div>
-            ))}
+            <Image
+              src="/images/image1.png"
+              alt="Logistics background"
+              fill
+              className="object-cover"
+              priority
+            />
+            {/* Stronger overlay for better text readability */}
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/90 via-brand-navy/80 to-brand-teal/60" />
           </div>
 
-          {/* Floating Animated Elements */}
+          {/* Simplified Floating Elements - Reduced clutter */}
           <div className="absolute inset-0 overflow-hidden">
-            {/* Floating circles */}
+            {/* Single subtle floating element */}
             <motion.div
               animate={{ 
-                y: [0, -20, 0],
-                rotate: [0, 360]
-              }}
-              transition={{ 
-                duration: 8, 
-                repeat: Infinity, 
-                ease: "easeInOut" 
-              }}
-              className="absolute top-20 right-20 w-32 h-32 border-2 border-brand-teal/30 rounded-full"
-            />
-            <motion.div
-              animate={{ 
-                y: [0, 15, 0],
-                rotate: [360, 0]
-              }}
-              transition={{ 
-                duration: 12, 
-                repeat: Infinity, 
-                ease: "easeInOut",
-                delay: 2
-              }}
-              className="absolute bottom-32 left-16 w-24 h-24 border-2 border-brand-aqua/30 rounded-full"
-            />
-            <motion.div
-              animate={{ 
-                y: [0, -10, 0],
-                x: [0, 10, 0]
+                y: [0, -15, 0],
+                opacity: [0.3, 0.6, 0.3]
               }}
               transition={{ 
                 duration: 10, 
                 repeat: Infinity, 
-                ease: "easeInOut",
-                delay: 4
+                ease: "easeInOut" 
               }}
-              className="absolute top-1/2 right-1/3 w-16 h-16 border border-brand-teal/20 rounded-full"
+              className="absolute top-20 right-20 w-24 h-24 border border-brand-teal/20 rounded-full"
             />
           </div>
 
@@ -148,13 +93,13 @@ export function WelcomePage({ onEnter }: WelcomePageProps) {
               transition={{ duration: 1, delay: 0.6 }}
               className="mb-8 max-w-4xl"
             >
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">
                 <span className="block">Welcome to</span>
-                <span className="bg-gradient-to-r from-brand-teal via-brand-aqua to-brand-teal bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-brand-teal via-brand-aqua to-brand-teal bg-clip-text text-transparent drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">
                   ALC
                 </span>
               </h1>
-              <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_3px_6px_rgba(0,0,0,0.8)]">
                 Where logistics meets innovation. Discover seamless cargo solutions that move your business forward.
               </p>
             </motion.div>
