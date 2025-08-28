@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { motion } from "motion/react"
 import { cn } from "@/lib/utils"
+import { Slot } from "@radix-ui/react-slot"
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "secondary" | "outline" | "ghost" | "teal"
@@ -12,7 +12,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "default", size = "default", asChild = false, ...props }, ref) => {
-    const Comp = "button"
+    const Comp = asChild ? Slot : "button"
 
     const baseClasses =
       "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-base font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
@@ -34,9 +34,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     return (
-      <motion.button
-        whileHover={{ scale: variant === "ghost" ? 1 : 1.02 }}
-        whileTap={{ scale: 0.98 }}
+      <Comp
         className={cn(baseClasses, variants[variant], sizes[size], className)}
         ref={ref}
         {...props}
