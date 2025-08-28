@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/hero"
 import { Services } from "@/components/sections/services"
 import { ExportTradingAdvantage } from "@/components/sections/export-trading-advantage"
 import { WhyChooseALC } from "@/components/sections/why-choose-alc"
+import { IndustriesServed } from "@/components/sections/industries-served"
 import { GlobalReach } from "@/components/sections/global-reach"
 import { CustomerPortal } from "@/components/sections/customer-portal"
 import { Trust } from "@/components/sections/trust"
@@ -20,6 +21,7 @@ export default function HomePage() {
         <Services />
         <ExportTradingAdvantage />
         <WhyChooseALC />
+        <IndustriesServed />
         <GlobalReach />
         <CustomerPortal />
         <Trust />

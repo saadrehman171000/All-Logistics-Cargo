@@ -7,27 +7,27 @@ import { Target, Eye, Heart, Zap } from "lucide-react"
 const values = [
   {
     icon: Target,
-    title: "Our Mission",
+    title: "Help Businesses Enter New Markets",
     description:
-      "To streamline global logistics operations by providing innovative, reliable, and cost-effective solutions that enable our clients to focus on their core business while we handle their supply chain complexities.",
+      "We provide comprehensive market expansion support, helping businesses confidently enter new regions with our expertise and local partnerships.",
   },
   {
     icon: Eye,
-    title: "Our Vision",
+    title: "Provide End-to-End Logistics Solutions",
     description:
-      "To be the world's most trusted logistics partner, setting industry standards for excellence, sustainability, and customer satisfaction in global freight and supply chain management.",
+      "From feeder vessels to predictive intelligence, we offer complete logistics services that handle every aspect of your supply chain.",
   },
   {
     icon: Heart,
-    title: "Our Values",
+    title: "Create Growth Opportunities Beyond Shipping",
     description:
-      "Integrity, reliability, innovation, and customer-centricity guide everything we do. We believe in building long-term partnerships based on trust, transparency, and mutual success.",
+      "We don't just move cargo—we unlock global opportunities through export trading, market access, and business growth support.",
   },
   {
     icon: Zap,
-    title: "Our Commitment",
+    title: "Digital-First Innovation",
     description:
-      "We are committed to continuous improvement, embracing new technologies, and maintaining the highest standards of service quality while contributing to sustainable global trade practices.",
+      "As a digital-first NVOCC, we combine cutting-edge technology with logistics expertise to deliver smarter, more efficient solutions.",
   },
 ]
 
@@ -48,19 +48,16 @@ export function CompanyStory() {
               <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-6">Our Story</h2>
               <div className="space-y-4 text-brand-navy/80 leading-relaxed">
                 <p>
-                  Founded in 1999 in Compton, California, All Logistics Cargo began as a small freight forwarding
-                  company with a simple mission: to make international shipping accessible and reliable for businesses
-                  of all sizes.
+                  Founded in 1996, All Logistics Cargo (ALC) has nearly three decades of trust in global trade.
                 </p>
                 <p>
-                  Over the past 25 years, we've grown from a local operation to a global logistics powerhouse, serving
-                  clients across 150+ countries. Our success is built on the foundation of trust, innovation, and an
-                  unwavering commitment to customer satisfaction.
+                  We began as a traditional freight forwarder. Today, we are a digital-first NVOCC and Export Trading Company, combining technology, logistics, and market entry support.
                 </p>
                 <p>
-                  Today, ALC stands as a testament to what's possible when you combine industry expertise with
-                  cutting-edge technology and a genuine passion for helping businesses succeed in the global
-                  marketplace.
+                  Our mission is simple: help businesses enter new markets, provide end-to-end logistics solutions, and create growth opportunities beyond shipping.
+                </p>
+                <p>
+                  We don't just move goods. We unlock global opportunities.
                 </p>
               </div>
             </div>
@@ -89,9 +86,9 @@ export function CompanyStory() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">What Drives Us Forward</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Our Mission</h2>
           <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
-            Our core principles and values that shape every decision and guide our commitment to excellence.
+            Our mission is simple and focused on helping businesses grow globally through comprehensive logistics and market expansion support.
           </p>
         </motion.div>
 

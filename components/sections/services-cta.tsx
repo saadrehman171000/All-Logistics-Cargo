@@ -7,7 +7,7 @@ import { ArrowRight, Phone, Mail } from "lucide-react"
 
 export function ServicesCTA() {
   return (
-    <section className="py-20 bg-gradient-to-br from-brand-offwhite to-white wave-separator">
+    <section className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-brand-offwhite to-white wave-separator">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -16,31 +16,31 @@ export function ServicesCTA() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-4 sm:mb-6">
             Ready to Optimize Your Supply Chain?
           </h2>
-          <p className="text-xl text-brand-navy/70 mb-8 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-brand-navy/70 mb-6 sm:mb-8 max-w-3xl mx-auto px-2">
             Let our logistics experts design a customized solution that meets your specific requirements and budget.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button variant="teal" size="xl" asChild className="group">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+            <Button variant="teal" size="lg" asChild className="group w-full sm:w-auto">
               <Link href="/contact">
                 Get Custom Quote
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
-            <Button variant="outline" size="xl" asChild>
+            <Button variant="outline" size="lg" asChild className="w-full sm:w-auto">
               <Link href="tel:+15551234567">
-                <Phone className="mr-2 h-5 w-5" />
+                <Phone className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                 Speak with Expert
               </Link>
             </Button>
           </div>
 
-          <div className="mt-8 text-brand-navy/60">
-            <p className="text-sm">
-              <Mail className="inline h-4 w-4 mr-1" />
+          <div className="mt-6 sm:mt-8 text-brand-navy/60">
+            <p className="text-xs sm:text-sm">
+              <Mail className="inline h-3 w-3 sm:h-4 sm:w-4 mr-1" />
               Or email us at{" "}
               <Link href="mailto:info@alllogisticscargo.com" className="text-brand-teal hover:underline">
                 info@alllogisticscargo.com

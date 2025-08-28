@@ -16,39 +16,27 @@ import Link from "next/link"
 const features = [
   {
     icon: Globe,
-    title: "Global Network",
-    description: "Connected to 150+ countries with strategic partnerships worldwide",
-    highlight: "150+ Countries"
-  },
-  {
-    icon: Clock,
-    title: "24/7 Support",
-    description: "Round-the-clock customer service and real-time tracking",
-    highlight: "Always Available"
-  },
-  {
-    icon: Shield,
-    title: "Secure & Compliant",
-    description: "Full compliance with international trade regulations",
-    highlight: "100% Compliant"
+    title: "Reach New Customers",
+    description: "Enter new regions confidently with our market expansion expertise and local partnerships.",
+    highlight: "New Markets"
   },
   {
     icon: TrendingUp,
-    title: "Cost Optimization",
-    description: "Advanced analytics to reduce logistics costs by up to 30%",
-    highlight: "Save 30%"
+    title: "Expand Faster",
+    description: "Seamless market entry with compliance handled by our expert team.",
+    highlight: "Fast Entry"
+  },
+  {
+    icon: Shield,
+    title: "Operate Smarter",
+    description: "Make better routing and cost decisions with our data-driven insights and analytics.",
+    highlight: "Data-Driven"
   },
   {
     icon: Users,
-    title: "Expert Team",
-    description: "Certified professionals with 25+ years of industry experience",
-    highlight: "25+ Years"
-  },
-  {
-    icon: Award,
-    title: "Industry Recognition",
-    description: "Multiple awards for excellence in logistics and customer service",
-    highlight: "Award Winning"
+    title: "Partner in Growth",
+    description: "We don't just ship cargo; we grow businesses with comprehensive market expansion support.",
+    highlight: "Growth Partner"
   }
 ]
 
@@ -67,17 +55,16 @@ export function WhyChooseALC() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-500/10 text-teal-600 rounded-full text-sm font-medium mb-4">
             <CheckCircle className="h-4 w-4" />
-            Why Choose ALC
+            Why Businesses Choose ALC
           </div>
           
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            The <span className="text-teal-600">Smart Choice</span> for Global Logistics
+            The <span className="text-teal-600">Smart Choice</span> for Global Growth
           </h2>
           
           <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Experience the difference that comes with 25+ years of logistics excellence. 
             We don't just move cargo—we move your business forward with precision, 
-            reliability, and innovation.
+            reliability, and comprehensive market expansion support.
           </p>
         </div>
 

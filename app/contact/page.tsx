@@ -16,7 +16,7 @@ export default function ContactPage() {
       <Header />
       <main className="pt-20 md:pt-24">
         <ContactHero />
-        <div className="grid grid-cols-1 lg:grid-cols-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <ContactForm />
           <ContactInfo />
         </div>

@@ -6,32 +6,10 @@ import { Linkedin, Twitter, Mail } from "lucide-react"
 
 const team = [
   {
-    name: "Robert Martinez",
-    role: "Chief Executive Officer",
-    bio: "25+ years in logistics and supply chain management. Former VP at major shipping companies.",
+    name: "Michael Kuhfal",
+    role: "Founder",
+    bio: "Building trust one shipment at a time since 1996. Michael founded ALC in 1996 with a vision of reliability and personalized service. His pioneering spirit built the strong foundation we continue to grow on today.",
     image: "/team-ceo-robert.png",
-    socials: {
-      linkedin: "#",
-      twitter: "#",
-      email: "robert@alllogisticscargo.com",
-    },
-  },
-  {
-    name: "Sarah Chen",
-    role: "Chief Operations Officer",
-    bio: "Expert in global freight operations with extensive experience in air and ocean freight.",
-    image: "/team-coo-sarah.png",
-    socials: {
-      linkedin: "#",
-      twitter: "#",
-      email: "sarah@alllogisticscargo.com",
-    },
-  },
-  {
-    name: "Michael Thompson",
-    role: "Head of Customs & Compliance",
-    bio: "Former customs officer with deep knowledge of international trade regulations.",
-    image: "/team-customs-michael.png",
     socials: {
       linkedin: "#",
       twitter: "#",
@@ -39,38 +17,38 @@ const team = [
     },
   },
   {
-    name: "Elena Rodriguez",
-    role: "Director of Technology",
-    bio: "Leading our digital transformation with innovative logistics technology solutions.",
+    name: "Paul Bishal",
+    role: "Vice President of Operations",
+    bio: "Every detail matters when delivering across oceans. Paul oversees global operations, ensuring efficiency, reliability, and customer satisfaction across every shipment.",
+    image: "/team-coo-sarah.png",
+    socials: {
+      linkedin: "#",
+      twitter: "#",
+      email: "paul@alllogisticscargo.com",
+    },
+  },
+  {
+    name: "Ahad Hassan",
+    role: "Operations Manager",
+    bio: "Precision and discipline keep the supply chain moving. Ahad manages scheduling, compliance, and execution, making sure every shipment is handled with care.",
+    image: "/team-customs-michael.png",
+    socials: {
+      linkedin: "#",
+      twitter: "#",
+      email: "ahad@alllogisticscargo.com",
+    },
+  },
+  {
+    name: "Syed Warsi",
+    role: "CEO & Chairman",
+    bio: "Transforming freight forwarding into global growth opportunities. Syed leads ALC's evolution into a digital-first, market-expanding logistics platform that disrupts traditional freight forwarding.",
     image: "/team-tech-elena.png",
     socials: {
       linkedin: "#",
       twitter: "#",
-      email: "elena@alllogisticscargo.com",
+      email: "syed@alllogisticscargo.com",
     },
-  },
-  {
-    name: "David Kim",
-    role: "Regional Manager - Asia Pacific",
-    bio: "15+ years managing logistics operations across Asia Pacific markets.",
-    image: "/team-regional-david.png",
-    socials: {
-      linkedin: "#",
-      twitter: "#",
-      email: "david@alllogisticscargo.com",
-    },
-  },
-  {
-    name: "Amanda Foster",
-    role: "Customer Success Manager",
-    bio: "Dedicated to ensuring exceptional customer experience and satisfaction.",
-    image: "/team-customer-amanda.png",
-    socials: {
-      linkedin: "#",
-      twitter: "#",
-      email: "amanda@alllogisticscargo.com",
-    },
-  },
+  }
 ]
 
 export function TeamSection() {
@@ -84,14 +62,13 @@ export function TeamSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Meet Our Team</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Meet the Leadership Team</h2>
           <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
-            Our experienced professionals are dedicated to delivering exceptional logistics solutions and building
-            lasting partnerships with our clients.
+            Meet the leadership team driving All Logistics Cargo forward with nearly three decades of trust in global trade.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {team.map((member, index) => (
             <motion.div
               key={member.name}

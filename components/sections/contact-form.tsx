@@ -99,7 +99,7 @@ export function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 md:py-20 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -142,7 +142,7 @@ export function ContactForm() {
   }
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-12 sm:py-16 md:py-20 bg-white">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -152,9 +152,9 @@ export function ContactForm() {
         >
           <Card className="border-2 border-brand-navy/10 hover:border-brand-teal/30 transition-all duration-300">
             <CardHeader>
-              <CardTitle className="text-2xl text-center">Get Your Free Quote</CardTitle>
-              <p className="text-brand-navy/70 text-center">
-                Fill out the form below and we'll get back to you with a customized logistics solution.
+              <CardTitle className="text-xl sm:text-2xl text-center">Ready to Expand Globally?</CardTitle>
+              <p className="text-brand-navy/70 text-center text-sm sm:text-base">
+                Tell us about your business and logistics needs. We'll create a customized solution to help you enter new markets and optimize your supply chain.
               </p>
             </CardHeader>
             <CardContent>
@@ -254,9 +254,9 @@ export function ContactForm() {
                   </div>
                 </div>
 
-                {/* Shipment Information */}
+                {/* Business & Logistics Information */}
                 <div className="border-t border-brand-navy/10 pt-6">
-                  <h3 className="font-heading font-semibold text-brand-navy mb-4">Shipment Details</h3>
+                  <h3 className="font-heading font-semibold text-brand-navy mb-4">Business & Logistics Details</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="origin" className="block text-sm font-medium text-brand-navy mb-2">
@@ -318,14 +318,12 @@ export function ContactForm() {
                           errors.cargoType ? "border-red-500" : "border-brand-navy/20"
                         }`}
                       >
-                        <option value="">Select cargo type</option>
-                        <option value="general">General Cargo</option>
-                        <option value="electronics">Electronics</option>
-                        <option value="automotive">Automotive Parts</option>
-                        <option value="textiles">Textiles</option>
-                        <option value="machinery">Machinery</option>
-                        <option value="food">Food & Beverages</option>
-                        <option value="chemicals">Chemicals</option>
+                        <option value="">Select your industry</option>
+                        <option value="exporters">Exporters & Manufacturers</option>
+                        <option value="small-business">Small & Mid-Sized Businesses</option>
+                        <option value="freight-forwarders">Freight Forwarders</option>
+                        <option value="ecommerce">E-Commerce Sellers</option>
+                        <option value="trade-shows">Trade Show Exhibitors</option>
                         <option value="other">Other</option>
                       </select>
                       {errors.cargoType && (
@@ -337,17 +335,21 @@ export function ContactForm() {
                     </div>
                     <div>
                       <label htmlFor="weight" className="block text-sm font-medium text-brand-navy mb-2">
-                        Approximate Weight
+                        Business Size
                       </label>
-                      <input
-                        type="text"
+                      <select
                         id="weight"
                         name="weight"
                         value={formData.weight}
                         onChange={handleChange}
                         className="w-full px-4 py-3 border border-brand-navy/20 rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent transition-all duration-200"
-                        placeholder="1000 lbs / 500 kg"
-                      />
+                      >
+                        <option value="">Select business size</option>
+                        <option value="startup">Startup (1-10 employees)</option>
+                        <option value="small">Small (11-50 employees)</option>
+                        <option value="medium">Medium (51-200 employees)</option>
+                        <option value="large">Large (200+ employees)</option>
+                      </select>
                     </div>
                   </div>
                 </div>
@@ -366,7 +368,7 @@ export function ContactForm() {
                     className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent transition-all duration-200 resize-none ${
                       errors.message ? "border-red-500" : "border-brand-navy/20"
                     }`}
-                    placeholder="Please provide any additional details about your shipment requirements, timeline, or special handling needs..."
+                    placeholder="Tell us about your business goals, target markets, logistics challenges, or any specific requirements for global expansion..."
                   />
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-600 flex items-center">

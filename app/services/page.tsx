@@ -15,7 +15,7 @@ export default function ServicesPage() {
   return (
     <>
       <Header />
-      <main className="pt-20 md:pt-24">
+      <main className="pt-16 sm:pt-20 md:pt-24">
         <ServicesHero />
         <ServicesGrid />
         <ServicesCTA />

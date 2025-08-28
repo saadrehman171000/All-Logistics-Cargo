@@ -104,22 +104,22 @@ const services = [
 
 export function ServicesGrid() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-12 sm:py-16 md:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Our Services</h2>
-          <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-3 sm:mb-4">Our Services</h2>
+          <p className="text-base sm:text-lg md:text-xl text-brand-navy/70 max-w-3xl mx-auto px-2">
             Comprehensive logistics solutions tailored to meet your specific business requirements.
           </p>
         </motion.div>
 
-        <div className="space-y-20">
+        <div className="space-y-12 sm:space-y-16 md:space-y-20">
           {services.map((service, index) => {
             const Icon = service.icon
             const isEven = index % 2 === 0
@@ -132,7 +132,7 @@ export function ServicesGrid() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center ${
                   !isEven ? "lg:grid-flow-col-dense" : ""
                 }`}
               >
@@ -140,23 +140,23 @@ export function ServicesGrid() {
                 <div className={!isEven ? "lg:col-start-2" : ""}>
                   <Card className="h-full border-2 border-brand-navy/10 hover:border-brand-teal/30 transition-all duration-300">
                     <CardHeader>
-                      <div className="flex items-center space-x-4 mb-4">
-                        <div className="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-aqua rounded-2xl flex items-center justify-center">
-                          <Icon className="h-8 w-8 text-white" />
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-brand-teal to-brand-aqua rounded-xl sm:rounded-2xl flex items-center justify-center">
+                          <Icon className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
                         </div>
-                        <CardTitle className="text-2xl">{service.title}</CardTitle>
+                        <CardTitle className="text-xl sm:text-2xl">{service.title}</CardTitle>
                       </div>
-                      <p className="text-brand-navy/70 text-lg leading-relaxed">{service.description}</p>
+                      <p className="text-brand-navy/70 text-base sm:text-lg leading-relaxed">{service.description}</p>
                     </CardHeader>
-                    <CardContent className="space-y-6">
+                    <CardContent className="space-y-4 sm:space-y-6">
                       {/* Features */}
                       <div>
-                        <h4 className="font-heading font-semibold text-brand-navy mb-3">Key Features:</h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <h4 className="font-heading font-semibold text-brand-navy mb-2 sm:mb-3 text-base sm:text-lg">Key Features:</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
                           {service.features.map((feature, idx) => (
-                            <div key={idx} className="flex items-center space-x-2">
-                              <CheckCircle className="h-4 w-4 text-brand-teal flex-shrink-0" />
-                              <span className="text-brand-navy/80 text-sm">{feature}</span>
+                            <div key={idx} className="flex items-center gap-1.5 sm:gap-2">
+                              <CheckCircle className="h-3 w-3 sm:h-4 sm:w-4 text-brand-teal flex-shrink-0" />
+                              <span className="text-brand-navy/80 text-xs sm:text-sm">{feature}</span>
                             </div>
                           ))}
                         </div>
@@ -164,14 +164,14 @@ export function ServicesGrid() {
 
                       {/* Benefits */}
                       <div>
-                        <h4 className="font-heading font-semibold text-brand-navy mb-3">Benefits:</h4>
-                        <div className="space-y-2">
+                        <h4 className="font-heading font-semibold text-brand-navy mb-2 sm:mb-3 text-base sm:text-lg">Benefits:</h4>
+                        <div className="space-y-1.5 sm:space-y-2">
                           {service.benefits.map((benefit, idx) => {
                             const BenefitIcon = benefit.icon
                             return (
-                              <div key={idx} className="flex items-center space-x-3">
-                                <BenefitIcon className="h-5 w-5 text-brand-teal" />
-                                <span className="text-brand-navy/80">{benefit.text}</span>
+                              <div key={idx} className="flex items-center gap-2 sm:gap-3">
+                                <BenefitIcon className="h-4 w-4 sm:h-5 sm:w-5 text-brand-teal" />
+                                <span className="text-brand-navy/80 text-sm sm:text-base">{benefit.text}</span>
                               </div>
                             )
                           })}
@@ -198,7 +198,7 @@ export function ServicesGrid() {
                     <img
                       src={service.image || "/placeholder.svg?height=400&width=600"}
                       alt={service.title}
-                      className="w-full h-80 object-cover"
+                      className="w-full h-48 sm:h-64 md:h-80 object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/20 to-transparent" />
                   </motion.div>
