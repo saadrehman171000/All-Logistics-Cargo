@@ -1,39 +1,56 @@
 "use client"
 
-import { motion } from "motion/react"
 import { Card, CardContent } from "@/components/ui/card"
-import { Factory, Building2, Truck, ShoppingCart, Presentation } from "lucide-react"
+import { Factory, TestTube, Wrench, Utensils, Package, Building2, Truck, Calendar } from "lucide-react"
 
 const industries = [
   {
     icon: Factory,
     title: "Exporters & Manufacturers",
-    description: "Expand into new regions with confidence through our comprehensive market expansion support.",
-    gradient: "from-blue-500 to-cyan-500"
+    description: "Compliance support, buyer connections, end-to-end delivery solutions.",
+    features: ["Export compliance", "Buyer connections", "End-to-end delivery", "Market entry support"]
+  },
+  {
+    icon: TestTube,
+    title: "Chemicals & Hazardous Goods",
+    description: "Safety standards and strict compliance for dangerous materials.",
+    features: ["Safety standards", "Strict compliance", "Specialized handling", "Regulatory expertise"]
+  },
+  {
+    icon: Wrench,
+    title: "Metals & Industrial",
+    description: "Specialized handling for oversized and heavy cargo.",
+    features: ["Oversized cargo", "Heavy machinery", "Specialized equipment", "Project logistics"]
+  },
+  {
+    icon: Utensils,
+    title: "Food & Beverage",
+    description: "Temperature-controlled logistics for freshness and safety.",
+    features: ["Temperature control", "Cold chain", "Food safety", "Perishable handling"]
+  },
+  {
+    icon: Package,
+    title: "E-Commerce & Packaged Freight",
+    description: "Fast multimodal shipping and last-mile delivery solutions.",
+    features: ["Multimodal shipping", "Last-mile delivery", "E-commerce fulfillment", "Package handling"]
   },
   {
     icon: Building2,
-    title: "Small & Mid-Sized Businesses",
-    description: "Global reach without complexity - we handle the logistics so you can focus on growth.",
-    gradient: "from-emerald-500 to-teal-500"
+    title: "Small & Mid-Sized Businesses (SMBs)",
+    description: "Affordable, transparent pricing with scalable solutions.",
+    features: ["Affordable pricing", "Transparent costs", "Scalable solutions", "SMB-focused"]
   },
   {
     icon: Truck,
-    title: "Freight Forwarders",
-    description: "White-label support to scale your service offering and expand your capabilities.",
-    gradient: "from-purple-500 to-pink-500"
+    title: "Freight Forwarders & 3PL/4PL Providers",
+    description: "White-label logistics support and orchestration services.",
+    features: ["White-label support", "Logistics orchestration", "Partner solutions", "B2B services"]
   },
   {
-    icon: ShoppingCart,
-    title: "E-Commerce Sellers",
-    description: "Reliable shipping and payments for global sales with our end-to-end solutions.",
-    gradient: "from-orange-500 to-red-500"
-  },
-  {
-    icon: Presentation,
+    icon: Calendar,
     title: "Trade Show Exhibitors",
-    description: "Timely, secure delivery when visibility matters most for your global exhibitions.",
-    gradient: "from-yellow-500 to-orange-500"
+    description: "Time-sensitive logistics for global events and exhibitions.",
+    features: ["Time-sensitive delivery", "Global events", "Exhibition logistics", "Event coordination"]
   }
 ]
 
@@ -42,65 +59,65 @@ export function IndustriesServed() {
     <section className="py-20 bg-gradient-to-br from-slate-50 via-white to-slate-50 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-teal-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-cyan-500/5 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-teal-500/3 to-cyan-500/3 rounded-full blur-3xl" />
+        <div className="absolute top-20 left-10 w-32 h-32 bg-brand-teal/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-brand-aqua/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-teal-500/10 text-teal-600 rounded-full text-sm font-medium mb-4">
-            <Factory className="h-4 w-4" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-6">
             Industries We Serve
-          </div>
-          
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-            Serving <span className="text-teal-600">Diverse Industries</span> with Tailored Solutions
           </h2>
-          
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            From exporters to e-commerce sellers, we provide specialized logistics solutions that meet the unique needs of each industry.
+          <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto leading-relaxed">
+            From exporters and manufacturers to e-commerce businesses, we provide specialized logistics solutions 
+            tailored to your industry's unique requirements and compliance needs.
           </p>
-        </motion.div>
+        </div>
 
         {/* Industries Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industries.map((industry, index) => {
-            const Icon = industry.icon
-            return (
-              <motion.div
-                key={industry.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-slate-200 hover:border-teal-200">
-                  <CardContent className="p-6">
-                    {/* Icon */}
-                    <div className={`w-14 h-14 bg-gradient-to-br ${industry.gradient} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="h-7 w-7 text-white" />
-                    </div>
-                    
-                    {/* Content */}
-                    <h3 className="text-lg font-bold text-slate-900 mb-3">
-                      {industry.title}
-                    </h3>
-                    <p className="text-slate-600 leading-relaxed text-sm">
-                      {industry.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            )
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {industries.map((industry, index) => (
+            <div key={index}>
+              <Card className="h-full border-2 border-transparent hover:border-brand-teal/30 transition-all duration-300 group">
+                <CardContent className="p-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-aqua rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                    <industry.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-brand-navy mb-3">{industry.title}</h3>
+                  <p className="text-brand-navy/70 text-sm mb-4 leading-relaxed">{industry.description}</p>
+                  <ul className="space-y-1">
+                    {industry.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="text-xs text-brand-navy/60">
+                        • {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="text-center mt-16">
+          <div className="bg-gradient-to-br from-brand-navy to-brand-deep text-white rounded-2xl p-8 lg:p-12">
+            <h3 className="font-heading text-2xl md:text-3xl font-bold mb-4">
+              Need Industry-Specific Solutions?
+            </h3>
+            <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
+              Our experts understand your industry's unique challenges and compliance requirements. 
+              Get customized logistics solutions that fit your business needs.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-brand-teal text-white px-8 py-3 rounded-lg font-semibold hover:bg-brand-teal/90 transition-colors">
+                Get Industry Solutions
+              </button>
+              <button className="bg-white/10 text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/20 transition-colors border border-white/20">
+                Speak with Expert
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

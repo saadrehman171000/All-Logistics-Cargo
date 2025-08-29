@@ -11,7 +11,7 @@ const services = [
     title: "Ocean Freight (FCL & LCL)",
     description: "Guaranteed allocation, price locks (45 days FCL, 14 days LCL), consolidation services.",
     href: "/services#ocean-freight",
-    gradient: "from-blue-500 to-cyan-500",
+    gradient: "from-brand-teal to-brand-aqua",
     features: ["FCL & LCL", "Guaranteed Allocation", "Price Locks", "Consolidation"]
   },
   {
@@ -19,7 +19,7 @@ const services = [
     title: "Air Freight",
     description: "Fast, reliable, urgent shipping solutions with global air network coverage.",
     href: "/services#air-freight",
-    gradient: "from-emerald-500 to-teal-500",
+    gradient: "from-brand-teal to-brand-aqua",
     features: ["Express Shipping", "Global Network", "Urgent Solutions", "Reliable Service"]
   },
   {

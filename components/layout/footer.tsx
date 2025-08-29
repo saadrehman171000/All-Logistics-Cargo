@@ -13,14 +13,12 @@ const navigation = {
   company: [
     { name: "About Us", href: "/about" },
     { name: "Our Team", href: "/about#team" },
-    { name: "Careers", href: "/careers" },
     { name: "News", href: "/blog" },
   ],
   support: [
     { name: "Contact Us", href: "/contact" },
     { name: "Track Shipment", href: "/track" },
     { name: "Get Quote", href: "/contact" },
-    { name: "Support Center", href: "/support" },
     { name: "Customer Portal", href: "/portal" },
   ],
   legal: [

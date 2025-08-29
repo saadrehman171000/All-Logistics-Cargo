@@ -86,7 +86,7 @@ export function OceanFreightSection() {
           {oceanFreightFeatures.map((feature, index) => (
             <Card key={index} className="border-2 border-transparent hover:border-brand-teal/30 transition-all duration-300">
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-aqua rounded-2xl flex items-center justify-center mb-6">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="font-heading text-xl font-bold text-brand-navy mb-4">{feature.title}</h3>

@@ -21,13 +21,13 @@ const tradehubFeatures = [
     icon: Search,
     title: "Instant Quotes & Bookings",
     description: "Get real-time pricing and book shipments instantly through our advanced platform.",
-    color: "from-blue-500 to-cyan-500"
+    color: "from-brand-teal to-brand-aqua"
   },
   {
     icon: Monitor,
     title: "Real-Time Tracking & Notifications",
     description: "Monitor your shipments with live updates and automated notifications at every stage.",
-    color: "from-emerald-500 to-teal-500"
+    color: "from-brand-teal to-brand-aqua"
   },
   {
     icon: FileText,

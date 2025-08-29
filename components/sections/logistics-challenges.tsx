@@ -24,13 +24,13 @@ const challenges = [
     icon: Ship,
     title: "Simplify Supply Chains",
     description: "Ocean, air, rail, and trucking integrated into one solution.",
-    color: "from-blue-500 to-cyan-500"
+    color: "from-brand-teal to-brand-aqua"
   },
   {
     icon: DollarSign,
     title: "Protect Margins",
     description: "Competitive rates, price locks (45 days FCL, 14 days LCL), and shipment audits.",
-    color: "from-emerald-500 to-teal-500"
+    color: "from-brand-teal to-brand-aqua"
   },
   {
     icon: Shield,
@@ -81,7 +81,7 @@ const benefits = [
     icon: Users,
     title: "24/7 Support",
     description: "Always-on tools and global service team.",
-    color: "from-blue-500 to-indigo-500"
+    color: "from-brand-teal to-brand-aqua"
   }
 ]
 

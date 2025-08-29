@@ -3,11 +3,11 @@ import { Footer } from "@/components/layout/footer"
 import { Hero } from "@/components/sections/hero"
 import { LogisticsChallenges } from "@/components/sections/logistics-challenges"
 import { Services } from "@/components/sections/services"
+import { ValueAddedServices } from "@/components/sections/value-added-services"
 import { ALCTradeHub } from "@/components/sections/alc-tradehub"
 import { ExportTradingAdvantage } from "@/components/sections/export-trading-advantage"
 import { IndustriesServed } from "@/components/sections/industries-served"
-import { CustomerPortal } from "@/components/sections/customer-portal"
-import { Testimonials } from "@/components/sections/testimonials"
+
 import { CTA } from "@/components/sections/cta"
 import { ContactForm } from "@/components/sections/contact-form"
 
@@ -19,11 +19,10 @@ export default function HomePage() {
         <Hero />
         <LogisticsChallenges />
         <Services />
+        <ValueAddedServices />
         <ALCTradeHub />
         <ExportTradingAdvantage />
         <IndustriesServed />
-        <CustomerPortal />
-        <Testimonials />
         <CTA />
         <ContactForm />
       </main>
