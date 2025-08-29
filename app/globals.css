@@ -234,6 +234,31 @@ html {
   );
 }
 
+/* Enhanced radial vignette for hero collage */
+.bg-radial-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 30%,
+    rgba(29, 181, 176, 0.05) 50%,
+    rgba(10, 37, 64, 0.1) 70%,
+    rgba(10, 37, 64, 0.2) 100%
+  );
+}
+
+/* Hero-specific radial vignette for larger collage */
+.bg-radial-vignette-hero {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(29, 181, 176, 0.20) 0%,
+    rgba(41, 215, 207, 0.15) 20%,
+    rgba(29, 181, 176, 0.10) 40%,
+    rgba(10, 37, 64, 0.05) 60%,
+    transparent 80%,
+    transparent 100%
+  );
+}
+
 .footer-logo-shadow:hover {
   filter: drop-shadow(0 0 35px rgba(29, 181, 176, 0.6)) 
           drop-shadow(0 0 20px rgba(41, 215, 207, 0.4))
