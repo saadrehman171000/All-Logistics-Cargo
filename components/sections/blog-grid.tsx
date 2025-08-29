@@ -7,73 +7,75 @@ import { Calendar, Clock, ArrowRight, User } from "lucide-react"
 
 const blogPosts = [
   {
-    id: "supply-chain-resilience-2024",
-    title: "Building Supply Chain Resilience in 2024",
-    excerpt:
-      "Discover key strategies for creating robust supply chains that can withstand global disruptions and maintain operational continuity.",
-    author: "Sarah Chen",
-    date: "2024-01-15",
+    id: "logistics-trends-2025",
+    slug: "logistics-trends-2025",
+    title: "Logistics Trends That Will Shape 2025",
+    excerpt: "Discover the key logistics trends that will transform the industry in 2025, from AI-powered optimization to sustainable shipping solutions.",
+    author: "ALC Team",
+    date: "2025-01-15",
     readTime: "5 min read",
-    category: "Strategy",
-    image: "/blog-supply-chain-resilience.png",
+    category: "Industry Insights",
+    image: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=1200&h=600&fit=crop",
     featured: true,
   },
   {
-    id: "air-freight-trends",
-    title: "Air Freight Market Trends and Predictions",
-    excerpt: "An in-depth analysis of current air freight market conditions and what to expect in the coming months.",
-    author: "Michael Thompson",
-    date: "2024-01-12",
-    readTime: "4 min read",
-    category: "Market Analysis",
-    image: "/blog-air-freight-trends.png",
+    id: "export-trading-guide",
+    slug: "export-trading-guide",
+    title: "Complete Guide to Export Trading in 2025",
+    excerpt: "Navigate the complexities of international trade with our comprehensive guide to export trading, compliance, and market expansion strategies.",
+    author: "ALC Team",
+    date: "2025-01-10",
+    readTime: "8 min read",
+    category: "Export Trading",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=600&fit=crop",
+    featured: false,
+  },
+  {
+    id: "supply-chain-optimization",
+    slug: "supply-chain-optimization",
+    title: "Supply Chain Optimization Strategies for 2025",
+    excerpt: "Learn proven strategies to optimize your supply chain, reduce costs, and improve efficiency in today's dynamic business environment.",
+    author: "ALC Team",
+    date: "2025-01-05",
+    readTime: "6 min read",
+    category: "Supply Chain",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=600&fit=crop",
     featured: false,
   },
   {
     id: "sustainable-logistics",
+    slug: "sustainable-logistics",
     title: "Sustainable Logistics: Green Solutions for Modern Business",
-    excerpt:
-      "Explore eco-friendly logistics practices that reduce environmental impact while maintaining efficiency and cost-effectiveness.",
-    author: "Elena Rodriguez",
-    date: "2024-01-10",
+    excerpt: "Explore eco-friendly logistics practices that reduce environmental impact while maintaining efficiency and cost-effectiveness.",
+    author: "ALC Team",
+    date: "2025-01-03",
     readTime: "6 min read",
     category: "Sustainability",
-    image: "/blog-sustainable-logistics.png",
+    image: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&h=600&fit=crop",
     featured: false,
   },
   {
     id: "customs-compliance-guide",
+    slug: "customs-compliance-guide",
     title: "Complete Guide to International Customs Compliance",
-    excerpt:
-      "Navigate complex customs regulations with confidence using our comprehensive guide to international trade compliance.",
-    author: "David Kim",
-    date: "2024-01-08",
+    excerpt: "Navigate complex customs regulations with confidence using our comprehensive guide to international trade compliance.",
+    author: "ALC Team",
+    date: "2025-01-01",
     readTime: "8 min read",
     category: "Compliance",
-    image: "/blog-customs-compliance.png",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=600&fit=crop",
     featured: false,
   },
   {
     id: "warehouse-automation",
+    slug: "warehouse-automation",
     title: "The Future of Warehouse Automation",
     excerpt: "How AI and robotics are transforming warehouse operations and what it means for the logistics industry.",
-    author: "Amanda Foster",
-    date: "2024-01-05",
+    author: "ALC Team",
+    date: "2024-12-28",
     readTime: "5 min read",
     category: "Technology",
-    image: "/blog-warehouse-automation.png",
-    featured: false,
-  },
-  {
-    id: "ocean-freight-optimization",
-    title: "Optimizing Ocean Freight for Cost and Efficiency",
-    excerpt:
-      "Learn proven strategies to reduce ocean freight costs while improving delivery times and service quality.",
-    author: "Robert Martinez",
-    date: "2024-01-03",
-    readTime: "7 min read",
-    category: "Operations",
-    image: "/blog-ocean-freight-optimization.png",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=600&fit=crop",
     featured: false,
   },
 ]
@@ -102,7 +104,7 @@ export function BlogGrid() {
               <div className="grid grid-cols-1 lg:grid-cols-2">
                 <div className="relative h-64 lg:h-auto">
                   <img
-                    src={featuredPost.image || "/placeholder.svg?height=400&width=600"}
+                    src={featuredPost.image}
                     alt={featuredPost.title}
                     className="w-full h-full object-cover"
                   />
@@ -130,7 +132,7 @@ export function BlogGrid() {
                   <h3 className="font-heading text-2xl font-bold text-brand-navy mb-4">{featuredPost.title}</h3>
                   <p className="text-brand-navy/70 mb-6 leading-relaxed">{featuredPost.excerpt}</p>
                   <Link
-                    href={`/blog/${featuredPost.id}`}
+                    href={`/blog/${featuredPost.slug}`}
                     className="inline-flex items-center text-brand-teal hover:text-brand-navy font-medium group"
                   >
                     Read Full Article
@@ -168,7 +170,7 @@ export function BlogGrid() {
               >
                 <div className="relative">
                   <img
-                    src={post.image || "/placeholder.svg?height=200&width=400"}
+                    src={post.image}
                     alt={post.title}
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
@@ -197,7 +199,7 @@ export function BlogGrid() {
                       {post.readTime}
                     </span>
                     <Link
-                      href={`/blog/${post.id}`}
+                      href={`/blog/${post.slug}`}
                       className="inline-flex items-center text-brand-teal hover:text-brand-navy font-medium group-hover:translate-x-1 transition-all duration-200"
                     >
                       Read More

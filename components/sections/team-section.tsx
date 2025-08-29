@@ -6,9 +6,20 @@ import { Linkedin, Twitter, Mail } from "lucide-react"
 
 const team = [
   {
+    name: "Syed Hassan-Warsi",
+    role: "CEO & Chairman",
+    bio: "Leading ALC into digital transformation and growth. Driving evolution to a technology-driven NVOCC and Export Trading Company, focusing on innovation and customer partnerships.",
+    image: "/team-tech-elena.png",
+    socials: {
+      linkedin: "#",
+      twitter: "#",
+      email: "syed@alllogisticscargo.com",
+    },
+  },
+  {
     name: "Michael Kuhfal",
-    role: "Founder",
-    bio: "Building trust one shipment at a time since 1996. Michael founded ALC in 1996 with a vision of reliability and personalized service. His pioneering spirit built the strong foundation we continue to grow on today.",
+    role: "Former Founder",
+    bio: "Established ALC in 1996 on trust, integrity, and reliability. Built strong global relationships, ensuring customers receive personalized service.",
     image: "/team-ceo-robert.png",
     socials: {
       linkedin: "#",
@@ -18,8 +29,8 @@ const team = [
   },
   {
     name: "Paul Bishal",
-    role: "Vice President of Operations",
-    bio: "Every detail matters when delivering across oceans. Paul oversees global operations, ensuring efficiency, reliability, and customer satisfaction across every shipment.",
+    role: "Vice President, Operations",
+    bio: "Oversees global operations, streamlining complex supply chains and ensuring compliance. Known for precision and efficiency.",
     image: "/team-coo-sarah.png",
     socials: {
       linkedin: "#",
@@ -30,23 +41,12 @@ const team = [
   {
     name: "Ahad Hassan",
     role: "Operations Manager",
-    bio: "Precision and discipline keep the supply chain moving. Ahad manages scheduling, compliance, and execution, making sure every shipment is handled with care.",
+    bio: "Manages daily execution, scheduling, and compliance. Ensures timely and reliable shipments.",
     image: "/team-customs-michael.png",
     socials: {
       linkedin: "#",
       twitter: "#",
       email: "ahad@alllogisticscargo.com",
-    },
-  },
-  {
-    name: "Syed Warsi",
-    role: "CEO & Chairman",
-    bio: "Transforming freight forwarding into global growth opportunities. Syed leads ALC's evolution into a digital-first, market-expanding logistics platform that disrupts traditional freight forwarding.",
-    image: "/team-tech-elena.png",
-    socials: {
-      linkedin: "#",
-      twitter: "#",
-      email: "syed@alllogisticscargo.com",
     },
   }
 ]

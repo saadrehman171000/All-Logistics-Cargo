@@ -96,7 +96,19 @@ export function Footer() {
               <div className="flex items-center space-x-3 group">
                 <Phone size={18} className="text-brand-teal flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
                 <span className="text-white/80 group-hover:text-white transition-colors duration-300">
-                  (732) 773-0800
+                  (310) 609-0144 | (732) 773-0800
+                </span>
+              </div>
+              <div className="flex items-center space-x-3 group">
+                <Phone size={18} className="text-brand-teal flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
+                <span className="text-white/80 group-hover:text-white transition-colors duration-300">
+                  Fax: (310) 609-0147
+                </span>
+              </div>
+              <div className="flex items-center space-x-3 group">
+                <span className="text-brand-teal flex-shrink-0 group-hover:scale-110 transition-transform duration-300">🕒</span>
+                <span className="text-white/80 group-hover:text-white transition-colors duration-300">
+                  Mon–Fri, 8:00 AM – 5:00 PM PST
                 </span>
               </div>
               <div className="flex items-center space-x-3 group">
@@ -173,7 +185,7 @@ export function Footer() {
         <div className="border-t border-white/20 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6">
-              <p className="text-white/60 text-sm">© 2024 All Logistics Cargo. All rights reserved.</p>
+              <p className="text-white/60 text-sm">© 2025 All Logistics Cargo. All rights reserved.</p>
               <div className="flex space-x-6">
                 {navigation.legal.map((item, index) => (
                   <Link

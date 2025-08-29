@@ -3,64 +3,64 @@
 import { motion } from "motion/react"
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { Plane, Ship, Warehouse, FileCheck, ArrowRight, Zap, Globe, Shield, TrendingUp } from "lucide-react"
+import { Plane, Ship, Warehouse, FileCheck, ArrowRight, Zap, Globe, Shield, TrendingUp, Train, Truck, Package, Leaf } from "lucide-react"
 
 const services = [
   {
     icon: Ship,
-    title: "Feeder Vessel Operations",
-    description: "Port-to-port access without owning vessels, providing flexible shipping solutions.",
-    href: "/services#feeder-vessels",
+    title: "Ocean Freight (FCL & LCL)",
+    description: "Guaranteed allocation, price locks (45 days FCL, 14 days LCL), consolidation services.",
+    href: "/services#ocean-freight",
     gradient: "from-blue-500 to-cyan-500",
-    features: ["Port-to-Port", "No Vessel Ownership", "Flexible Solutions"]
+    features: ["FCL & LCL", "Guaranteed Allocation", "Price Locks", "Consolidation"]
   },
   {
-    icon: FileCheck,
-    title: "Export Compliance Concierge",
-    description: "We handle all paperwork and regulations, ensuring smooth international trade.",
-    href: "/services#compliance",
+    icon: Plane,
+    title: "Air Freight",
+    description: "Fast, reliable, urgent shipping solutions with global air network coverage.",
+    href: "/services#air-freight",
     gradient: "from-emerald-500 to-teal-500",
-    features: ["Paperwork Handled", "Regulations", "Smooth Trade"]
+    features: ["Express Shipping", "Global Network", "Urgent Solutions", "Reliable Service"]
+  },
+  {
+    icon: Train,
+    title: "Intermodal & Trucking",
+    description: "Flexible LTL, TL, bulk, and flatbed transport solutions across all modes.",
+    href: "/services#intermodal",
+    gradient: "from-purple-500 to-pink-500",
+    features: ["LTL & TL", "Bulk Transport", "Flatbed", "Intermodal"]
   },
   {
     icon: Warehouse,
-    title: "Destination Handling",
-    description: "Reliable last-mile delivery through trusted partners worldwide.",
-    href: "/services#destination",
-    gradient: "from-purple-500 to-pink-500",
-    features: ["Last-Mile Delivery", "Trusted Partners", "Worldwide"]
-  },
-  {
-    icon: Shield,
-    title: "Shipment Audits",
-    description: "Protect profits with independent error and cost checks on every shipment.",
-    href: "/services#audits",
+    title: "Warehousing & Distribution",
+    description: "Secure storage and last-mile delivery through our global network.",
+    href: "/services#warehousing",
     gradient: "from-orange-500 to-red-500",
-    features: ["Error Checks", "Cost Verification", "Profit Protection"]
+    features: ["Secure Storage", "Last-Mile Delivery", "Global Network", "Inventory Management"]
   },
   {
-    icon: TrendingUp,
-    title: "Predictive Lane Intelligence",
-    description: "Data insights for smarter trade decisions and optimized routing.",
-    href: "/services#intelligence",
+    icon: FileCheck,
+    title: "Customs & Compliance",
+    description: "Automated documentation and expert clearance with compliance automation.",
+    href: "/services#customs",
     gradient: "from-yellow-500 to-orange-500",
-    features: ["Data Insights", "Smart Decisions", "Optimized Routing"]
+    features: ["Automated Docs", "Expert Clearance", "Compliance Tools", "Duty Calculator"]
   },
   {
     icon: Globe,
-    title: "Trade Show Logistics",
-    description: "Showcase your products globally, on time, with specialized exhibition logistics.",
-    href: "/services#trade-shows",
+    title: "Export Trading & Market Entry",
+    description: "Connect with buyers, finance solutions, and simplify global expansion.",
+    href: "/services#export-trading",
     gradient: "from-indigo-500 to-purple-500",
-    features: ["Global Showcase", "On-Time Delivery", "Exhibition Logistics"]
+    features: ["Buyer Connections", "Finance Solutions", "Market Entry", "Global Expansion"]
   },
   {
-    icon: Zap,
-    title: "FreightFlow Pro",
-    description: "A subscription platform with real-time visibility and growth perks for your business.",
-    href: "/services#freightflow-pro",
+    icon: TrendingUp,
+    title: "Predictive Intelligence",
+    description: "Data insights for smarter trade decisions and optimized routing.",
+    href: "/services#intelligence",
     gradient: "from-teal-500 to-cyan-500",
-    features: ["Real-Time Visibility", "Growth Perks", "Subscription Platform"]
+    features: ["Data Insights", "Smart Decisions", "Optimized Routing", "Predictive Analytics"]
   }
 ]
 
@@ -99,7 +99,7 @@ export function Services() {
             <span className="text-slate-700">Market Expansion Services</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-4xl mx-auto px-2">
-            From feeder vessels to predictive intelligence, we provide comprehensive logistics and market expansion services that don't just move cargo—they move your business forward.
+            From ocean freight to predictive intelligence, we provide comprehensive logistics and market expansion services that don't just move cargo—they move your business forward.
           </p>
         </motion.div>
 

@@ -35,10 +35,10 @@ export function ContactHero() {
           className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-5xl mx-auto px-2"
         >
           {[
-            { icon: Phone, label: "Call Us", value: "(732) 773-0800" },
+            { icon: Phone, label: "Call Us", value: "(310) 609-0144" },
             { icon: Mail, label: "Email Us", value: "info@alllogisticscargo.com" },
             { icon: MapPin, label: "Visit Us", value: "2320 North Alameda Street, Compton, CA 90222" },
-            { icon: Clock, label: "Business Hours", value: "24/7 Support" },
+            { icon: Clock, label: "Business Hours", value: "Mon-Fri 8AM-5PM PST" },
           ].map((contact, index) => {
             const Icon = contact.icon
             return (

@@ -37,8 +37,9 @@ export function ContactInfo() {
                   <Phone className="h-6 w-6 text-brand-teal flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="font-semibold text-brand-navy">Phone</h3>
+                    <p className="text-brand-navy/70">(310) 609-0144</p>
                     <p className="text-brand-navy/70">(732) 773-0800</p>
-                    <p className="text-brand-navy/70">24/7 Support Available</p>
+                    <p className="text-brand-navy/70">Fax: (310) 609-0147</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
@@ -54,11 +55,11 @@ export function ContactInfo() {
                   <div>
                     <h3 className="font-semibold text-brand-navy">Business Hours</h3>
                     <p className="text-brand-navy/70">
-                      Monday - Friday: 8:00 AM - 6:00 PM EST
+                      Monday - Friday: 8:00 AM - 5:00 PM PST
                       <br />
-                      Saturday: 9:00 AM - 2:00 PM EST
+                      Online Services: 24/7 Available
                       <br />
-                      24/7 Emergency Support Available
+                      Emergency Support Available
                     </p>
                   </div>
                 </div>
