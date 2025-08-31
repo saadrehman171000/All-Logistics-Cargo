@@ -9,7 +9,7 @@ const team = [
     name: "Syed Hassan-Warsi",
     role: "CEO & Chairman",
     bio: "Leading ALC into digital transformation and growth. Driving evolution to a technology-driven NVOCC and Export Trading Company, focusing on innovation and customer partnerships.",
-    image: "/team-tech-elena.png",
+    image: "/images/Syed-Photoroom.jpg",
     socials: {
       linkedin: "#",
       twitter: "#",
@@ -20,7 +20,7 @@ const team = [
     name: "Michael Kuhfal",
     role: "Former Founder",
     bio: "Established ALC in 1996 on trust, integrity, and reliability. Built strong global relationships, ensuring customers receive personalized service.",
-    image: "/team-ceo-robert.png",
+    image: "/images/Michael-Photoroom.jpg",
     socials: {
       linkedin: "#",
       twitter: "#",
@@ -31,7 +31,7 @@ const team = [
     name: "Paul Bishal",
     role: "Vice President, Operations",
     bio: "Oversees global operations, streamlining complex supply chains and ensuring compliance. Known for precision and efficiency.",
-    image: "/team-coo-sarah.png",
+    image: "/images/Paul.jpg",
     socials: {
       linkedin: "#",
       twitter: "#",
@@ -42,7 +42,7 @@ const team = [
     name: "Ahad Hassan",
     role: "Operations Manager",
     bio: "Manages daily execution, scheduling, and compliance. Ensures timely and reliable shipments.",
-    image: "/team-customs-michael.png",
+    image: "/images/Ahad-Photoroom.png",
     socials: {
       linkedin: "#",
       twitter: "#",
@@ -81,39 +81,48 @@ export function TeamSection() {
                 hover
                 className="group overflow-hidden border-2 border-transparent hover:border-brand-teal/30 transition-all duration-300"
               >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={member.image || "/placeholder.svg?height=300&width=300"}
-                    alt={member.name}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative">
+                  {/* Flexible Image Container - No Fixed Height */}
+                  <div className="relative w-full">
+                    <img
+                      src={member.image || "/placeholder.svg?height=300&width=300"}
+                      alt={member.name}
+                      className="w-full h-auto max-h-80 object-contain group-hover:scale-105 transition-transform duration-300"
+                      style={{
+                        // Custom positioning for specific images to ensure full face visibility
+                        objectPosition: member.name === "Paul Bishal" ? "center 20%" : 
+                                       member.name === "Michael Kuhfal" ? "center 25%" : 
+                                       "center center"
+                      }}
+                    />
+                  </div>
 
-                  {/* Social links - revealed on hover */}
-                  <div className="absolute bottom-4 left-4 right-4 flex justify-center space-x-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                  {/* Social links overlay */}
+                  <div className="absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                     <a
                       href={member.socials.linkedin}
-                      className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-brand-navy hover:bg-brand-teal hover:text-white transition-colors duration-200"
+                      className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-brand-navy hover:bg-brand-teal hover:text-white transition-colors duration-200 shadow-lg"
                       aria-label={`${member.name} LinkedIn`}
                     >
                       <Linkedin size={18} />
                     </a>
                     <a
                       href={member.socials.twitter}
-                      className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-brand-navy hover:bg-brand-teal hover:text-white transition-colors duration-200"
+                      className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-brand-navy hover:bg-brand-teal hover:text-white transition-colors duration-200 shadow-lg"
                       aria-label={`${member.name} Twitter`}
                     >
                       <Twitter size={18} />
                     </a>
                     <a
                       href={`mailto:${member.socials.email}`}
-                      className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-brand-navy hover:bg-brand-teal hover:text-white transition-colors duration-200"
+                      className="w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-brand-navy hover:bg-brand-teal hover:text-white transition-colors duration-200 shadow-lg"
                       aria-label={`Email ${member.name}`}
                     >
                       <Mail size={18} />
                     </a>
                   </div>
                 </div>
+                
                 <CardContent className="p-6">
                   <h3 className="font-heading text-xl font-bold text-brand-navy mb-1">{member.name}</h3>
                   <p className="text-brand-teal font-medium mb-3">{member.role}</p>
