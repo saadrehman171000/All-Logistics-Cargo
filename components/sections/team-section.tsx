@@ -42,7 +42,7 @@ const team = [
     name: "Ahad Hassan",
     role: "Operations Manager",
     bio: "Manages daily execution, scheduling, and compliance. Ensures timely and reliable shipments.",
-    image: "/images/Ahad-Photoroom.png",
+    image: "/images/ahad.jpeg",
     socials: {
       linkedin: "#",
       twitter: "#",
