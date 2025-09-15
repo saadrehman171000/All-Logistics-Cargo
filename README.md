@@ -122,7 +122,7 @@ vercel
 
 ### Environment Variables
 
-Add the following for Zoho CRM/Books integration:
+Add the following for Zoho CRM/Bookss integration:
 
 ```
 # Zoho OAuth
