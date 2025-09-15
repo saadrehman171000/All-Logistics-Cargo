@@ -122,11 +122,24 @@ vercel
 
 ### Environment Variables
 
-No environment variables are required for Phase 1. Future phases may require:
+Add the following for Zoho CRM/Books integration:
 
-- Database connection strings
-- API keys for tracking services
-- Email service credentials
+```
+# Zoho OAuth
+ZOHO_CLIENT_ID=...
+ZOHO_CLIENT_SECRET=...
+ZOHO_REFRESH_TOKEN=...
+
+# Optional overrides for region-specific domains (defaults to .com)
+ZOHO_ACCOUNTS_URL=https://accounts.zoho.com
+ZOHO_APIS_URL=https://www.zohoapis.com
+
+# Zoho Books
+ZOHO_BOOKS_ORG_ID=...
+ZOHO_BOOKS_BASE_URL=https://www.zohoapis.com/books/v3
+```
+
+Obtain `ZOHO_REFRESH_TOKEN` by completing the OAuth flow at `/api/zoho/oauth/callback`.
 
 ## 📄 Pages
 
@@ -181,10 +194,32 @@ Replace `/public/logo.png` with your logo file. Update the alt text in the Heade
 - Blog posts are hardcoded (no CMS integration)
 - No user authentication or admin features
 
-### Future Phases
+### Zoho CRM to Books Automation
 
-- **Phase 2**: Backend integration, database, user accounts
-- **Phase 3**: Real-time tracking, payment processing, admin dashboard
+This application includes automated customer creation and invoice generation when deals are closed in Zoho CRM.
+
+**Key Features:**
+- Automatic customer creation in Zoho Books when CRM deals are won
+- Invoice generation with deal details and line items
+- Support for both standard Zoho webhooks and custom payload formats
+- Comprehensive error handling and logging
+
+**Setup:**
+1. Configure environment variables (see above)
+2. Set up Zoho CRM webhook pointing to `/api/zoho/crm/webhook`
+3. Test the automation using the provided test script
+
+**Files:**
+- `WEBHOOK_AUTOMATION_GUIDE.md` - Complete setup and configuration guide
+- `test-webhook.js` - Test script for webhook automation
+- `app/api/zoho/crm/webhook/route.ts` - Main webhook handler
+- `app/api/zoho/books/webhook/route.ts` - Books status webhook handler
+
+**Testing:**
+```bash
+# Test the webhook automation
+node test-webhook.js http://localhost:3000/api/zoho/crm/webhook
+```
 
 ## 📊 Performance
 

@@ -19,10 +19,31 @@ export function QuoteForm() {
     weight: "",
     specialRequirements: ""
   })
+  const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("Form submitted:", formData)
+    setError(null)
+    setSubmitting(true)
+    try {
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
+      if (!res.ok) {
+        const txt = await res.text()
+        throw new Error(txt || "Failed to submit quote")
+      }
+      setSubmitted(true)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Unknown error"
+      setError(msg)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const handleInputChange = (field: string, value: string) => {
@@ -31,6 +52,16 @@ export function QuoteForm() {
 
   return (
     <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      {submitted ? (
+        <div className="px-8 py-16 text-center">
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">Thank you!</h2>
+          <p className="text-slate-600">Your quote request has been received. We'll get back to you within 24 hours.</p>
+          <div className="mt-6">
+            <Button onClick={() => { setSubmitted(false); setFormData({ companyName: "", contactName: "", email: "", phone: "", serviceType: "", origin: "", destination: "", cargoType: "", weight: "", specialRequirements: "" }) }}>Submit another request</Button>
+          </div>
+        </div>
+      ) : (
+      <>
       {/* Form Header */}
       <div className="bg-gradient-to-r from-slate-800 to-slate-900 px-8 py-8 text-center">
         <h2 className="text-3xl font-bold text-white mb-2">Request Your Quote</h2>
@@ -201,15 +232,21 @@ export function QuoteForm() {
           <Button
             type="submit"
             size="lg"
+            disabled={submitting}
             className="bg-gradient-to-r from-teal-600 to-cyan-500 hover:from-teal-700 hover:to-cyan-600 text-white px-12 py-4 rounded-xl text-lg font-semibold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
-            Submit Quote Request
+            {submitting ? "Submitting..." : "Submit Quote Request"}
           </Button>
           <p className="text-sm text-slate-500 mt-4">
             We'll respond within 24 hours with a detailed quote
           </p>
+          {error && (
+            <p className="text-sm text-red-600 mt-2">{error}</p>
+          )}
         </div>
       </form>
+      </>
+      )}
     </div>
   )
 }
