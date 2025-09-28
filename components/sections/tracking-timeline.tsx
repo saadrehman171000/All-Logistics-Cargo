@@ -2,94 +2,112 @@
 
 import { motion } from "motion/react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { CheckCircle, Clock, MapPin, Package, Plane, Truck, Warehouse, FileCheck } from "lucide-react"
+import { CheckCircle, Clock, MapPin, Package, Plane, Truck, Warehouse, FileCheck, Ship, Anchor, Container } from "lucide-react"
 
-const sampleTracking = {
-  trackingNumber: "ALC123456789",
-  status: "In Transit",
-  estimatedDelivery: "January 28, 2024",
-  origin: "Los Angeles, CA",
-  destination: "New York, NY",
-  service: "Air Freight Express",
-  weight: "125 lbs",
-  timeline: [
-    {
-      id: 1,
-      status: "Order Received",
-      description: "Shipment details received and processed",
-      location: "Los Angeles, CA",
-      timestamp: "2024-01-20 09:15 AM PST",
-      icon: FileCheck,
-      completed: true,
-    },
-    {
-      id: 2,
-      status: "Picked Up",
-      description: "Package collected from shipper",
-      location: "Los Angeles, CA",
-      timestamp: "2024-01-20 02:30 PM PST",
-      icon: Truck,
-      completed: true,
-    },
-    {
-      id: 3,
-      status: "At Origin Facility",
-      description: "Arrived at ALC Los Angeles facility",
-      location: "Los Angeles, CA",
-      timestamp: "2024-01-20 04:45 PM PST",
-      icon: Warehouse,
-      completed: true,
-    },
-    {
-      id: 4,
-      status: "Customs Clearance",
-      description: "Export customs clearance completed",
-      location: "Los Angeles, CA",
-      timestamp: "2024-01-21 08:20 AM PST",
-      icon: FileCheck,
-      completed: true,
-    },
-    {
-      id: 5,
-      status: "In Transit",
-      description: "Departed on flight AA1234 to New York",
-      location: "Los Angeles, CA → New York, NY",
-      timestamp: "2024-01-21 11:30 AM PST",
-      icon: Plane,
-      completed: true,
-      current: true,
-    },
-    {
-      id: 6,
-      status: "Arrived at Destination",
-      description: "Arrived at JFK Airport",
-      location: "New York, NY",
-      timestamp: "Expected: 2024-01-21 07:45 PM EST",
-      icon: MapPin,
-      completed: false,
-    },
-    {
-      id: 7,
-      status: "Out for Delivery",
-      description: "Package loaded for final delivery",
-      location: "New York, NY",
-      timestamp: "Expected: 2024-01-22 09:00 AM EST",
-      icon: Truck,
-      completed: false,
-    },
-    {
-      id: 8,
-      status: "Delivered",
-      description: "Package delivered to recipient",
-      location: "New York, NY",
-      timestamp: "Expected: 2024-01-22 02:00 PM EST",
-      icon: Package,
-      completed: false,
-    },
-  ],
+type ShipmentType = "air" | "sea" | "land"
+
+// This function is no longer needed as we use real API data
+
+interface TrackingTimelineProps {
+  shipmentType?: ShipmentType
+  trackingNumber?: string
+  realData?: any
 }
 
-export function TrackingTimeline() {
+export function TrackingTimeline({ shipmentType = "air", trackingNumber, realData }: TrackingTimelineProps) {
+  // Only show timeline if we have real data
+  if (!realData) {
+    return (
+      <section className="py-20 bg-gradient-to-br from-brand-offwhite to-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+              Enter a tracking number to view shipment details
+            </h2>
+            <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
+              Use the form above to track your {shipmentType} shipment with real-time updates.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+    )
+  }
+
+  // Use real data to build tracking information
+  const trackingData = {
+    trackingNumber: realData.trackingNumber,
+    status: realData.status,
+    estimatedDelivery: "TBD",
+    origin: typeof realData.origin === 'object' && realData.origin !== null 
+      ? (realData.origin.name || realData.origin.address || "Origin Location")
+      : realData.origin || "Origin Location",
+    destination: typeof realData.destination === 'object' && realData.destination !== null
+      ? (realData.destination.name || realData.destination.address || "Destination Location") 
+      : realData.destination || "Destination Location",
+    service: shipmentType === "air" ? "Air Freight Express" : 
+             shipmentType === "sea" ? "Ocean Freight" : 
+             "Ground Transportation",
+    weight: "TBD",
+    customerName: realData.customerName,
+    shipmentName: realData.shipmentName,
+    timeline: [
+      {
+        id: 1,
+        status: "Order Received",
+        description: realData.description || "Shipment order received and processed",
+        location: typeof realData.origin === 'object' && realData.origin !== null 
+          ? (realData.origin.name || realData.origin.address || "Origin Location")
+          : realData.origin || "Origin Location",
+        timestamp: "2024-01-20 09:00 AM",
+        icon: FileCheck,
+        completed: realData.currentStage >= 1,
+        current: realData.currentStage === 1 && realData.isCurrent,
+      },
+      {
+        id: 2,
+        status: "Confirmed",
+        description: "Shipment confirmed and scheduled",
+        location: typeof realData.origin === 'object' && realData.origin !== null 
+          ? (realData.origin.name || realData.origin.address || "Origin Location")
+          : realData.origin || "Origin Location",
+        timestamp: realData.currentStage >= 2 ? "2024-01-20 11:30 AM" : "Pending",
+        icon: CheckCircle,
+        completed: realData.currentStage >= 2,
+        current: realData.currentStage === 2 && realData.isCurrent,
+      },
+      {
+        id: 3,
+        status: "In Transit",
+        description: `${shipmentType === "air" ? "Flight" : shipmentType === "sea" ? "Vessel" : "Vehicle"} is in transit`,
+        location: "En route",
+        timestamp: realData.currentStage >= 3 ? "2024-01-21 08:00 AM" : "Pending",
+        icon: shipmentType === "air" ? Plane : shipmentType === "sea" ? Ship : Truck,
+        completed: realData.currentStage >= 3,
+        current: realData.currentStage === 3 && realData.isCurrent,
+      },
+      {
+        id: 4,
+        status: "Delivered",
+        description: "Cargo delivered successfully",
+        location: typeof realData.destination === 'object' && realData.destination !== null
+          ? (realData.destination.name || realData.destination.address || "Destination Location") 
+          : realData.destination || "Destination Location",
+        timestamp: realData.currentStage >= 4 ? "2024-01-22 02:00 PM" : "Expected",
+        icon: Package,
+        completed: realData.currentStage >= 4,
+        current: realData.currentStage === 4 && realData.isCurrent,
+      },
+    ],
+  }
+  
+  const timeline = trackingData.timeline
+  const service = trackingData.service
   return (
     <section className="py-20 bg-gradient-to-br from-brand-offwhite to-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -100,9 +118,11 @@ export function TrackingTimeline() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">Sample Tracking Timeline</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            {shipmentType === "air" ? "Air Freight" : shipmentType === "sea" ? "Ocean Freight" : "Ground Transportation"} Tracking Timeline
+          </h2>
           <p className="text-xl text-brand-navy/70 max-w-3xl mx-auto">
-            Here's an example of how your shipment tracking will look once the system is fully implemented.
+            Real-time tracking details for {trackingData.trackingNumber}
           </p>
         </motion.div>
 
@@ -118,38 +138,44 @@ export function TrackingTimeline() {
             <Card className="border-2 border-brand-navy/10 sticky top-8">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <Package className="h-5 w-5 text-brand-teal" />
+                  {shipmentType === "air" ? (
+                    <Plane className="h-5 w-5 text-brand-teal" />
+                  ) : shipmentType === "sea" ? (
+                    <Ship className="h-5 w-5 text-brand-teal" />
+                  ) : (
+                    <Truck className="h-5 w-5 text-brand-teal" />
+                  )}
                   <span>Shipment Details</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
                   <p className="text-sm text-brand-navy/60">Tracking Number</p>
-                  <p className="font-mono font-semibold text-brand-navy">{sampleTracking.trackingNumber}</p>
+                  <p className="font-mono font-semibold text-brand-navy">{trackingData.trackingNumber}</p>
                 </div>
                 <div>
                   <p className="text-sm text-brand-navy/60">Status</p>
-                  <p className="font-semibold text-brand-teal">{sampleTracking.status}</p>
+                  <p className="font-semibold text-brand-teal">{trackingData.status}</p>
                 </div>
                 <div>
                   <p className="text-sm text-brand-navy/60">Service</p>
-                  <p className="font-semibold text-brand-navy">{sampleTracking.service}</p>
+                  <p className="font-semibold text-brand-navy">{service}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-brand-navy/60">Weight</p>
-                  <p className="font-semibold text-brand-navy">{sampleTracking.weight}</p>
+                  <p className="text-sm text-brand-navy/60">Customer</p>
+                  <p className="font-semibold text-brand-navy">{trackingData.customerName}</p>
                 </div>
                 <div>
                   <p className="text-sm text-brand-navy/60">Origin</p>
-                  <p className="font-semibold text-brand-navy">{sampleTracking.origin}</p>
+                  <p className="font-semibold text-brand-navy">{trackingData.origin}</p>
                 </div>
                 <div>
                   <p className="text-sm text-brand-navy/60">Destination</p>
-                  <p className="font-semibold text-brand-navy">{sampleTracking.destination}</p>
+                  <p className="font-semibold text-brand-navy">{trackingData.destination}</p>
                 </div>
                 <div className="pt-4 border-t border-brand-navy/10">
-                  <p className="text-sm text-brand-navy/60">Estimated Delivery</p>
-                  <p className="font-semibold text-brand-teal text-lg">{sampleTracking.estimatedDelivery}</p>
+                  <p className="text-sm text-brand-navy/60">Shipment Description</p>
+                  <p className="font-semibold text-brand-teal text-lg">{trackingData.shipmentName}</p>
                 </div>
               </CardContent>
             </Card>
@@ -173,7 +199,7 @@ export function TrackingTimeline() {
                   <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-brand-navy/20" />
 
                   <div className="space-y-8">
-                    {sampleTracking.timeline.map((event, index) => {
+                    {timeline.map((event: any, index: number) => {
                       const Icon = event.icon
                       return (
                         <motion.div
@@ -263,25 +289,6 @@ export function TrackingTimeline() {
           </motion.div>
         </div>
 
-        {/* Note about Phase 3 */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-12"
-        >
-          <Card className="border-2 border-brand-teal/30 bg-brand-teal/5">
-            <CardContent className="p-8 text-center">
-              <h3 className="font-heading text-xl font-bold text-brand-navy mb-4">Coming in Phase 3</h3>
-              <p className="text-brand-navy/70 leading-relaxed">
-                Real-time tracking functionality will be implemented in Phase 3, including live updates, SMS/email
-                notifications, and integration with carrier tracking systems. The interface above demonstrates the user
-                experience that will be available.
-              </p>
-            </CardContent>
-          </Card>
-        </motion.div>
       </div>
     </section>
   )

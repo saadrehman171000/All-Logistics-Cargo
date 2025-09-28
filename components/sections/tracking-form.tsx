@@ -6,10 +6,18 @@ import { useState } from "react"
 import { motion } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Search, Package, AlertCircle } from "lucide-react"
+import { Search, Package, AlertCircle, Plane, Ship, Truck } from "lucide-react"
+import { fetchShipment, convertShipmentToTimeline } from "@/lib/shipthis"
 
-export function TrackingForm() {
+type ShipmentType = "air" | "sea" | "land"
+
+interface TrackingFormProps {
+  onTrackingResult?: (trackingNumber: string, shipmentType: ShipmentType, realData?: any) => void
+}
+
+export function TrackingForm({ onTrackingResult }: TrackingFormProps) {
   const [trackingNumber, setTrackingNumber] = useState("")
+  const [shipmentType, setShipmentType] = useState<ShipmentType>("air")
   const [isSearching, setIsSearching] = useState(false)
   const [error, setError] = useState("")
 
@@ -24,14 +32,24 @@ export function TrackingForm() {
     setError("")
     setIsSearching(true)
 
-    // Simulate search delay
-    setTimeout(() => {
+    // Use real API for all shipment types
+    try {
+      const result = await fetchShipment(shipmentType, trackingNumber.trim())
       setIsSearching(false)
-      // For Phase 1, we'll show a message that this will be implemented in Phase 3
-      alert(
-        "Tracking functionality will be implemented in Phase 3. For now, please see the sample tracking timeline below.",
-      )
-    }, 2000)
+      
+      if (result.success && result.shipment) {
+        const timelineData = convertShipmentToTimeline(result.shipment)
+        if (onTrackingResult) {
+          onTrackingResult(trackingNumber.trim(), shipmentType, timelineData)
+        }
+      } else {
+        setError(result.error || "Shipment not found")
+      }
+    } catch (error) {
+      setIsSearching(false)
+      setError("Failed to fetch shipment data. Please try again.")
+      console.error(`${shipmentType} shipment tracking error:`, error)
+    }
   }
 
   return (
@@ -67,6 +85,35 @@ export function TrackingForm() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Shipment Type Selection */}
+                <div>
+                  <label className="block text-sm font-medium text-brand-navy mb-3">
+                    Shipment Type
+                  </label>
+                  <div className="grid grid-cols-3 gap-3">
+                    {[
+                      { type: "air" as ShipmentType, icon: Plane, label: "Air Freight", description: "Fast delivery" },
+                      { type: "sea" as ShipmentType, icon: Ship, label: "Ocean Freight", description: "Cost effective" },
+                      { type: "land" as ShipmentType, icon: Truck, label: "Land Transport", description: "Regional delivery" },
+                    ].map(({ type, icon: Icon, label, description }) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setShipmentType(type)}
+                        className={`p-4 border-2 rounded-lg transition-all duration-200 ${
+                          shipmentType === type
+                            ? "border-brand-teal bg-brand-teal/10 text-brand-teal"
+                            : "border-brand-navy/20 hover:border-brand-teal/50 text-brand-navy/70"
+                        }`}
+                      >
+                        <Icon className="h-6 w-6 mx-auto mb-2" />
+                        <div className="text-sm font-semibold">{label}</div>
+                        <div className="text-xs opacity-75">{description}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <div>
                   <label htmlFor="trackingNumber" className="block text-sm font-medium text-brand-navy mb-2">
                     Tracking Number / AWB / Reference Number
@@ -82,7 +129,11 @@ export function TrackingForm() {
                     className={`w-full px-4 py-4 text-lg border rounded-lg focus:ring-2 focus:ring-brand-teal focus:border-transparent transition-all duration-200 ${
                       error ? "border-red-500" : "border-brand-navy/20"
                     }`}
-                    placeholder="Enter tracking number (e.g., ALC123456789)"
+                    placeholder={`Enter ${shipmentType} tracking number (e.g., ${
+                      shipmentType === "air" ? "ALC123456789" : 
+                      shipmentType === "sea" ? "MSKU123456789" : 
+                      "TRK123456789"
+                    })`}
                   />
                   {error && (
                     <p className="mt-2 text-sm text-red-600 flex items-center">
@@ -128,14 +179,22 @@ export function TrackingForm() {
           className="mt-12 text-center"
         >
           <p className="text-brand-navy/60 text-sm mb-4">Try these sample tracking numbers:</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {["ALC123456789", "REF987654321", "CTN456789123"].map((sample) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              { type: "air" as ShipmentType, number: "AIR000001", label: "Air Freight" },
+              { type: "sea" as ShipmentType, number: "SEA000001", label: "Ocean Freight" },
+              { type: "land" as ShipmentType, number: "LTT000001", label: "Land Transport" },
+            ].map((sample) => (
               <button
-                key={sample}
-                onClick={() => setTrackingNumber(sample)}
-                className="px-4 py-2 bg-brand-offwhite text-brand-navy rounded-lg hover:bg-brand-teal hover:text-white transition-colors duration-200 text-sm font-mono"
+                key={sample.number}
+                onClick={() => {
+                  setTrackingNumber(sample.number)
+                  setShipmentType(sample.type)
+                }}
+                className="p-3 bg-brand-offwhite text-brand-navy rounded-lg hover:bg-brand-teal hover:text-white transition-colors duration-200 text-sm"
               >
-                {sample}
+                <div className="font-semibold">{sample.label}</div>
+                <div className="font-mono text-xs opacity-75">{sample.number}</div>
               </button>
             ))}
           </div>
