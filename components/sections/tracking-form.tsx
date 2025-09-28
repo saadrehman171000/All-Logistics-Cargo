@@ -170,35 +170,6 @@ export function TrackingForm({ onTrackingResult }: TrackingFormProps) {
           </Card>
         </motion.div>
 
-        {/* Sample tracking numbers */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-12 text-center"
-        >
-          <p className="text-brand-navy/60 text-sm mb-4">Try these sample tracking numbers:</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              { type: "air" as ShipmentType, number: "AIR000001", label: "Air Freight" },
-              { type: "sea" as ShipmentType, number: "SEA000001", label: "Ocean Freight" },
-              { type: "land" as ShipmentType, number: "LTT000001", label: "Land Transport" },
-            ].map((sample) => (
-              <button
-                key={sample.number}
-                onClick={() => {
-                  setTrackingNumber(sample.number)
-                  setShipmentType(sample.type)
-                }}
-                className="p-3 bg-brand-offwhite text-brand-navy rounded-lg hover:bg-brand-teal hover:text-white transition-colors duration-200 text-sm"
-              >
-                <div className="font-semibold">{sample.label}</div>
-                <div className="font-mono text-xs opacity-75">{sample.number}</div>
-              </button>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   )
