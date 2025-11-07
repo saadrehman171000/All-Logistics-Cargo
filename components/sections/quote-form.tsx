@@ -8,16 +8,31 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export function QuoteForm() {
   const [formData, setFormData] = useState({
+    // General Fields
     companyName: "",
     contactName: "",
     email: "",
     phone: "",
-    serviceType: "",
-    origin: "",
+    pickupLocation: "",
     destination: "",
-    cargoType: "",
-    weight: "",
-    specialRequirements: ""
+    commodity: "",
+    truckingNeeded: "",
+    hazardous: "",
+    specialRequirements: "",
+    specialRequirementsDetails: "", // New field for details
+    volume: "",
+    basePricing: "",
+    numberOfContainersShipments: "",
+    // Load Type
+    loadType: "", // "FCL" or "LCL"
+    // FCL Fields
+    fclSizeAndNumber: "",
+    fclWeight: "",
+    // LCL Fields
+    lclNumberOfPallets: "",
+    lclWeightsDimensions: "",
+    lclHsCode: "",
+    lclNmfcCode: ""
   })
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -57,7 +72,15 @@ export function QuoteForm() {
           <h2 className="text-3xl font-bold text-slate-900 mb-2">Thank you!</h2>
           <p className="text-slate-600">Your quote request has been received. We'll get back to you within 24 hours.</p>
           <div className="mt-6">
-            <Button onClick={() => { setSubmitted(false); setFormData({ companyName: "", contactName: "", email: "", phone: "", serviceType: "", origin: "", destination: "", cargoType: "", weight: "", specialRequirements: "" }) }}>Submit another request</Button>
+            <Button onClick={() => { 
+              setSubmitted(false); 
+              setFormData({ 
+                companyName: "", contactName: "", email: "", phone: "", pickupLocation: "", destination: "", commodity: "", 
+                truckingNeeded: "", hazardous: "", specialRequirements: "", specialRequirementsDetails: "", volume: "", basePricing: "", 
+                numberOfContainersShipments: "", loadType: "", fclSizeAndNumber: "", fclWeight: "", 
+                lclNumberOfPallets: "", lclWeightsDimensions: "", lclHsCode: "", lclNmfcCode: "" 
+              }) 
+            }}>Submit another request</Button>
           </div>
         </div>
       ) : (
@@ -70,11 +93,10 @@ export function QuoteForm() {
 
       {/* Form Content */}
       <form onSubmit={handleSubmit} className="p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left Column */}
-          <div className="space-y-6">
-            <h3 className="text-lg font-semibold text-slate-900">Company Information</h3>
-            
+        {/* General Fields Section */}
+        <div className="mb-8">
+          <h3 className="text-xl font-semibold text-slate-900 mb-6 pb-2 border-b-2 border-slate-200">General Fields</h3>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
                 Company Name *
@@ -103,6 +125,19 @@ export function QuoteForm() {
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
+                Phone Number *
+              </label>
+              <Input
+                required
+                value={formData.phone}
+                onChange={(e) => handleInputChange("phone", e.target.value)}
+                placeholder="+1 (555) 123-4567"
+                className="w-full"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 Email Address *
               </label>
               <Input
@@ -117,52 +152,12 @@ export function QuoteForm() {
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Phone Number
-              </label>
-              <Input
-                value={formData.phone}
-                onChange={(e) => handleInputChange("phone", e.target.value)}
-                placeholder="+1 (555) 123-4567"
-                className="w-full"
-              />
-            </div>
-          </div>
-
-          {/* Right Column */}
-          <div className="space-y-6">
-            <h3 className="text-lg font-semibold text-slate-900">Service Details</h3>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Service Type *
-              </label>
-              <Select
-                value={formData.serviceType}
-                onValueChange={(value) => handleInputChange("serviceType", value)}
-                required
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a service type" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="air-freight">Air Freight</SelectItem>
-                  <SelectItem value="sea-freight">Sea Freight</SelectItem>
-                  <SelectItem value="land-freight">Land Freight</SelectItem>
-                  <SelectItem value="customs-clearance">Customs Clearance</SelectItem>
-                  <SelectItem value="warehousing">Warehousing</SelectItem>
-                  <SelectItem value="express-delivery">Express Delivery</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Origin *
+                Pickup Location *
               </label>
               <Input
                 required
-                value={formData.origin}
-                onChange={(e) => handleInputChange("origin", e.target.value)}
+                value={formData.pickupLocation}
+                onChange={(e) => handleInputChange("pickupLocation", e.target.value)}
                 placeholder="City, Country"
                 className="w-full"
               />
@@ -183,12 +178,12 @@ export function QuoteForm() {
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Cargo Type *
+                Commodity *
               </label>
               <Input
                 required
-                value={formData.cargoType}
-                onChange={(e) => handleInputChange("cargoType", e.target.value)}
+                value={formData.commodity}
+                onChange={(e) => handleInputChange("commodity", e.target.value)}
                 placeholder="e.g., Electronics, Textiles"
                 className="w-full"
               />
@@ -196,36 +191,239 @@ export function QuoteForm() {
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-2">
-                Weight (kg) *
+                Trucking Needed? *
+              </label>
+              <Select
+                value={formData.truckingNeeded}
+                onValueChange={(value) => handleInputChange("truckingNeeded", value)}
+                required
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Hazardous? *
+              </label>
+              <Select
+                value={formData.hazardous}
+                onValueChange={(value) => handleInputChange("hazardous", value)}
+                required
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Special Requirements? *
+              </label>
+              <Select
+                value={formData.specialRequirements}
+                onValueChange={(value) => handleInputChange("specialRequirements", value)}
+                required
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Show textarea when special requirements is "yes" */}
+            {formData.specialRequirements === "yes" && (
+              <div className="lg:col-span-2">
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Please describe your special requirements *
+                </label>
+                <Textarea
+                  required
+                  value={formData.specialRequirementsDetails}
+                  onChange={(e) => handleInputChange("specialRequirementsDetails", e.target.value)}
+                  placeholder="Describe your special handling, packaging, or delivery requirements..."
+                  rows={4}
+                  className="w-full"
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Volume *
+              </label>
+              <Input
+                required
+                value={formData.volume}
+                onChange={(e) => handleInputChange("volume", e.target.value)}
+                placeholder="e.g., 100 CBM"
+                className="w-full"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Pricing (Base Pricing)
+              </label>
+              <Input
+                value={formData.basePricing}
+                onChange={(e) => handleInputChange("basePricing", e.target.value)}
+                placeholder="Enter base pricing"
+                className="w-full"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Number of Containers/Shipments *
               </label>
               <Input
                 required
                 type="number"
-                value={formData.weight}
-                onChange={(e) => handleInputChange("weight", e.target.value)}
-                placeholder="0.00"
+                value={formData.numberOfContainersShipments}
+                onChange={(e) => handleInputChange("numberOfContainersShipments", e.target.value)}
+                placeholder="e.g., 5"
                 className="w-full"
               />
             </div>
           </div>
         </div>
 
-        {/* Additional Information */}
-        <div className="mt-8">
-          <h3 className="text-lg font-semibold text-slate-900 mb-4">Additional Information</h3>
+        {/* Load Type Selection */}
+        <div className="mb-8">
+          <h3 className="text-xl font-semibold text-slate-900 mb-6 pb-2 border-b-2 border-slate-200">Load Type</h3>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">
-              Special Requirements
+              Select Load Type *
             </label>
-            <Textarea
-              value={formData.specialRequirements}
-              onChange={(e) => handleInputChange("specialRequirements", e.target.value)}
-              placeholder="Any special handling, packaging, or delivery requirements..."
-              rows={3}
-              className="w-full"
-            />
+            <Select
+              value={formData.loadType}
+              onValueChange={(value) => handleInputChange("loadType", value)}
+              required
+            >
+              <SelectTrigger className="w-full max-w-md">
+                <SelectValue placeholder="Select load type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="FCL">FCL (Full Container Load)</SelectItem>
+                <SelectItem value="LCL">LCL (Less Than Container Load)</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
+
+        {/* FCL Fields */}
+        {formData.loadType === "FCL" && (
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold text-slate-900 mb-6 pb-2 border-b-2 border-teal-200 bg-teal-50 p-4 rounded-lg">
+              FCL (Full Container Load) Fields
+            </h3>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Size and Number of Containers *
+                </label>
+                <Input
+                  required
+                  value={formData.fclSizeAndNumber}
+                  onChange={(e) => handleInputChange("fclSizeAndNumber", e.target.value)}
+                  placeholder="e.g., 2x 40ft, 1x 20ft"
+                  className="w-full"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Weight *
+                </label>
+                <Input
+                  required
+                  value={formData.fclWeight}
+                  onChange={(e) => handleInputChange("fclWeight", e.target.value)}
+                  placeholder="e.g., 25000 kg"
+                  className="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* LCL Fields */}
+        {formData.loadType === "LCL" && (
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold text-slate-900 mb-6 pb-2 border-b-2 border-cyan-200 bg-cyan-50 p-4 rounded-lg">
+              LCL (Less Than Container Load) Fields
+            </h3>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Number of Pallets *
+                </label>
+                <Input
+                  required
+                  type="number"
+                  value={formData.lclNumberOfPallets}
+                  onChange={(e) => handleInputChange("lclNumberOfPallets", e.target.value)}
+                  placeholder="e.g., 10"
+                  className="w-full"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  Weights/Dimensions of Each Pallet *
+                </label>
+                <Input
+                  required
+                  value={formData.lclWeightsDimensions}
+                  onChange={(e) => handleInputChange("lclWeightsDimensions", e.target.value)}
+                  placeholder="e.g., 500kg, 120x100x150cm"
+                  className="w-full"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  HS Code or Schedule B Number *
+                </label>
+                <Input
+                  required
+                  value={formData.lclHsCode}
+                  onChange={(e) => handleInputChange("lclHsCode", e.target.value)}
+                  placeholder="e.g., 8471.30"
+                  className="w-full"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">
+                  NMFC Code (if known)
+                </label>
+                <Input
+                  value={formData.lclNmfcCode}
+                  onChange={(e) => handleInputChange("lclNmfcCode", e.target.value)}
+                  placeholder="e.g., 16030-4"
+                  className="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Submit Button */}
         <div className="mt-10 text-center">
